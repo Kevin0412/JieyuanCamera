@@ -1,0 +1,122 @@
+rogue_5_copper_b_01.png 大炎通宝 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_01.png
+rogue_5_copper_b_02.png 厉-西廉贞 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_02.png
+rogue_5_copper_b_03.png 厉-北刺面 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_03.png
+rogue_5_copper_b_04.png 厉-南见山 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_04.png
+rogue_5_copper_b_05.png 厉-东缺角 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_05.png
+rogue_5_copper_b_06.png 衡-奇土生金 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_06.png
+rogue_5_copper_b_07.png 衡-水生木护 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_07.png
+rogue_5_copper_b_08.png 衡-金寒水衍 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_08.png
+rogue_5_copper_b_09.png 花-火灼土沃 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_09.png
+rogue_5_copper_b_10.png 衡-投木炎延 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_b_10.png
+rogue_5_copper_f_01.png 衡-苦寒 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_01.png
+rogue_5_copper_f_02.png 衡-匪风 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_02.png
+rogue_5_copper_f_03.png 衡-霖雨 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_03.png
+rogue_5_copper_f_04.png 衡-霹雳 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_04.png
+rogue_5_copper_f_05.png 衡-旱热 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_05.png
+rogue_5_copper_f_06.png 衡-虹霓 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_06.png
+rogue_5_copper_f_07.png 衡-雾凇 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_07.png
+rogue_5_copper_f_08.png 衡-霜雪 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_08.png
+rogue_5_copper_f_09.png 花-驰道长 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_09.png
+rogue_5_copper_f_10.png 花-武人之争 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_10.png
+rogue_5_copper_f_11.png 花-百业俱兴 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_11.png
+rogue_5_copper_f_12.png 厉-寒窗志 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_12.png
+rogue_5_copper_f_13.png 衡-志欲遂 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_13.png
+rogue_5_copper_f_14.png 衡-慧避灾 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_14.png
+rogue_5_copper_f_15.png 厉-战血流 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_15.png
+rogue_5_copper_f_16.png 厉-遇良弈 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_16.png
+rogue_5_copper_f_17.png 厉-隐市忧 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_17.png
+rogue_5_copper_f_18.png 厉-法与律 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_18.png
+rogue_5_copper_f_19.png 厉-两江春 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_19.png
+rogue_5_copper_f_20.png 厉-凡物变 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_20.png
+rogue_5_copper_f_21.png 厉-人间长存 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_21.png
+rogue_5_copper_f_22.png 厉-神农守 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_22.png
+rogue_5_copper_f_23.png 厉-梦奇物 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_23.png
+rogue_5_copper_f_24.png 厉-一字落 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_24.png
+rogue_5_copper_f_25.png 厉-待机缘 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_25.png
+rogue_5_copper_f_26.png 厉-画人间 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_26.png
+rogue_5_copper_f_27.png 厉-恣狂情 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_27.png
+rogue_5_copper_f_28.png 衡-挪移 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_28.png
+rogue_5_copper_f_29.png 衡-迅步 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_29.png
+rogue_5_copper_f_30.png 厉-生材百相 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_30.png
+rogue_5_copper_f_31.png 衡-重铠 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_31.png
+rogue_5_copper_f_32.png 厉-火机 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_f_32.png
+rogue_5_copper_p_01.png 厉-岁醒天时 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_p_01.png
+rogue_5_copper_p_02.png 厉-无皎之昧 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_p_02.png
+rogue_5_copper_r_01.png 衡-庆丰收 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_01.png
+rogue_5_copper_r_02.png 衡-塞上月 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_02.png
+rogue_5_copper_r_03.png 花-聚力则强 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_03.png
+rogue_5_copper_r_04.png 衡-军屯垦 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_04.png
+rogue_5_copper_r_05.png 厉-安硕鼷 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_05.png
+rogue_5_copper_r_06.png 衡-诡意代币 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_06.png
+rogue_5_copper_r_07.png 厉-合乎礼 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_07.png
+rogue_5_copper_r_08.png 花-茧成绢 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_08.png
+rogue_5_copper_r_09.png 厉-黑子伏 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_09.png
+rogue_5_copper_r_10.png 花-平沙之盾 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_10.png
+rogue_5_copper_r_11.png 花-火上之灶 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_11.png
+rogue_5_copper_r_12.png 花-界园行 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_12.png
+rogue_5_copper_r_13.png 衡-债难偿 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_13.png
+rogue_5_copper_r_14.png 衡-触锁代币 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_14.png
+rogue_5_copper_r_15.png 花-延识镇木 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_r_15.png
+rogue_5_copper_u_1.png 厉-移山难 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_1.png
+rogue_5_copper_u_2.png 衡-移山繁 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_2.png
+rogue_5_copper_u_3.png 厉-朝闻道 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_3.png
+rogue_5_copper_u_4.png 衡-天下先 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_4.png
+rogue_5_copper_u_5.png 衡-初有文 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_5.png
+rogue_5_copper_u_6.png 花-载道远 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_6.png
+rogue_5_copper_u_7.png 衡-勤运体 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_7.png
+rogue_5_copper_u_8.png 花-修性情 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_8.png
+rogue_5_copper_u_9.png 花-心无患 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_u_9.png
+rogue_5_copper_s_1.png 花-鸭爵金币 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_1.png
+rogue_5_copper_s_2.png 衡-鸿蒙开荒 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_2.png
+rogue_5_copper_s_3.png 花-己任重 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_3.png
+rogue_5_copper_s_4.png 花-圣诏封神 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_4.png
+rogue_5_copper_s_5.png 花-神秘商贾 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_5.png
+rogue_5_copper_s_6.png 厉-诛邪雷法 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_6.png
+rogue_5_copper_s_7.png 厉-商路难行 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_7.png
+rogue_5_copper_s_8.png 花-孜孜不倦 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_s_8.png
+rogue_5_copper_e_01.png 厉-争商机 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_01.png
+rogue_5_copper_e_02.png 厉-诸灾有迹 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_02.png
+rogue_5_copper_e_03.png 衡-贵有衡 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_03.png
+rogue_5_copper_e_04.png 花-得见繁花 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_04.png
+rogue_5_copper_e_05.png 花-分久必合 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_05.png
+rogue_5_copper_e_06.png 厉-兴水利 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_06.png
+rogue_5_copper_e_07.png 厉-南武盛景 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_07.png
+rogue_5_copper_e_08.png 花-百灶盛景 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_08.png
+rogue_5_copper_e_09.png 花-龙门盛景 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_09.png
+rogue_5_copper_e_10.png 厉-勾吴盛景 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_10.png
+rogue_5_copper_e_11.png 花-大荒盛景 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_11.png
+rogue_5_copper_e_12.png 衡-溯外道 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_12.png
+rogue_5_copper_e_13.png 衡-溯正道 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_13.png
+rogue_5_copper_e_14.png 花-麟天师 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_14.png
+rogue_5_copper_e_15.png 花-右迁 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_15.png
+rogue_5_copper_e_16.png 花-录武官 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_16.png
+rogue_5_copper_e_17.png 厉-柳伥作 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_17.png
+rogue_5_copper_e_18.png 花-备用梁 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_18.png
+rogue_5_copper_e_19.png 衡-捕风 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_19.png
+rogue_5_copper_e_20.png 衡-捕风 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_20.png
+rogue_5_copper_e_21.png 衡-捕风 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_21.png
+rogue_5_copper_e_22.png 衡-捕风 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_22.png
+rogue_5_copper_e_23.png 衡-钱盒底板 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_23.png
+rogue_5_copper_e_24.png 花-锦囊秒购 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_24.png
+rogue_5_copper_e_25.png 厉-左秉烛 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_25.png
+rogue_5_copper_e_26.png 厉-药食 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_26.png
+rogue_5_copper_e_27.png 厉-见灵光 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_27.png
+rogue_5_copper_e_28.png 花-烽火台 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_28.png
+rogue_5_copper_e_29.png 厉-孤芳自赏 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_29.png
+rogue_5_copper_e_30.png 厉-天命难违 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_copper_e_30.png
+yi.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/avg/characters/avg_npc_1869_1/avg_npc_1869_1%231%241.png
+talisman.png https://torappu.prts.wiki/assets/enemy_spine/enemy_2101_dyspll/enemy_2101_dyspll.png
+jyelt0.png https://media.prts.wiki/b/b6/%E5%9B%BE%E6%A0%87_%E5%85%83%E7%B4%A0_sanity.png?v=fatibaxx3l1mal6jw09yj5v31kmjm2u
+jyelt1.png https://media.prts.wiki/7/76/%E5%9B%BE%E6%A0%87_%E5%85%83%E7%B4%A0_water.png?v=rcmeqpummawggi01kdo3ep0n78fhfqk
+jyelt2.png https://media.prts.wiki/3/32/%E5%9B%BE%E6%A0%87_%E5%85%83%E7%B4%A0_fire.png?v=jv98ozpjg360gp91tqwbld74pz03899
+jyelt3.png https://media.prts.wiki/a/af/%E5%9B%BE%E6%A0%87_%E5%85%83%E7%B4%A0_dark.png?v=qgqw0rgijr247k5lg85ttnpfmh7rgqg
+jyelt4.png https://media.prts.wiki/6/64/%E5%9B%BE%E6%A0%87_%E5%85%83%E7%B4%A0_anger.png?v=jvfp8dewr0r0xw0hvuhqk1uf2v0cw0e
+bg_zone_4.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/transition/bg/bg_zone_4.png
+copper.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/undertexpic/copper.png
+bg_zone_1.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/transition/bg/bg_zone_1.png
+bg_zone_3.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/transition/bg/bg_zone_3.png
+icon_zone_3.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/misc/icon_zone_3.png
+icon_zone_5.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/misc/icon_zone_5.png
+icon_zone_1.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/misc/icon_zone_1.png
+icon_zone_4.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/misc/icon_zone_4.png
+icon_zone_2.png https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/ui/rogueliketopic/topics/rogue_5/misc/icon_zone_2.png

@@ -1,0 +1,9 @@
+#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D src;
+uniform float strength,grain;
+uniform vec2 dimensions;
+uniform vec4 tuning;

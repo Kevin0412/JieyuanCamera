@@ -1,0 +1,18 @@
+<resources>
+ <style name="Garden" parent="@android:style/Theme.Material.NoActionBar">
+  <item name="android:colorAccent">#91E4D6</item>
+  <item name="android:windowBackground">#0C1013</item>
+  <item name="android:alertDialogTheme">@style/GardenDialog</item>
+  <item name="android:fontFamily">sans</item>
+  <item name="android:windowDisablePreview">false</item>
+ </style>
+ <style name="GardenDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+  <item name="android:fontFamily">sans</item>
+  <item name="android:colorAccent">#91E4D6</item>
+  <item name="android:colorBackground">#141B20</item>
+  <item name="android:textColorPrimary">#F7FBFB</item>
+  <item name="android:textColorSecondary">#C1DACA</item>
+  <item name="android:windowBackground">@drawable/paper</item>
+  <item name="android:backgroundDimAmount">0.52</item>
+ </style>
+</resources>

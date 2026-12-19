@@ -1,0 +1,12 @@
+BlazeFace short range float16 v1 (Google MediaPipe)
+https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_detection/face_detection_short_range.pbtxt
+TensorFlow Lite Android 2.14.0
+https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite/2.14.0/tensorflow-lite-2.14.0.aar
+https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-api/2.14.0/tensorflow-lite-api-2.14.0.aar
+1d1ffffe9d15969882c856249a3018ccd2199319e195a63b7b58699fc8cb836f  app/libs/tensorflow-lite-api.aar
+709db81fbfba461b1ed27e9c1e83817c2d7cc60469074eaa36c88fb8dbea4886  app/libs/tensorflow-lite.aar
+b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f  shader/face.tflite
+MoveNet SinglePose Lightning int8 v4 (Google)
+https://tfhub.dev/google/lite-model/movenet/singlepose/lightning/tflite/int8/4?lite-format=tflite
+cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105  shader/pose.tflite

@@ -1,0 +1,4 @@
+#!/bin/bash
+export EGL_PLATFORM=surfaceless
+export __EGL_VENDOR_LIBRARY_FILENAMES=${__EGL_VENDOR_LIBRARY_FILENAMES:-/usr/share/glvnd/egl_vendor.d/50_mesa.json}
+exec lab/render "$@"

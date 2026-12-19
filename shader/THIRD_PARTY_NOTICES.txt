@@ -1,0 +1,16 @@
+界园相机 · 第三方内容说明
+
+本应用为非官方、非商业同人摄影工具，与《明日方舟》的开发方、发行方没有隶属或代言关系。
+原创程序代码及滤镜着色器依 PROJECT-LICENSE.txt 使用 MIT 许可证。
+
+《明日方舟》的角色、名称、立绘、游戏图形、道具、钱文和其他相关内容归鹰角网络及相应权利人所有。
+贴纸、表情及其他第三方创作归各自作者或权利人所有。保留原图署名。
+上述内容不在 MIT 授权范围内。单独使用、再分发或商业使用这些内容需核对相应权利和许可。
+图源逐项记录在项目 research/art-sources.txt、effect-sources.txt、collection.txt、stickers.txt。
+钱文数据来自 https://github.com/Kengxxiao/ArknightsGameData
+部分表情来自 https://www.arknights.global/fankit?type=stickers 与哔哩哔哩表情资源。
+
+Noto CJK 字体子集由 Noto Sans CJK SC Black、Noto Serif CJK SC Bold 生成，许可见 FontLicense.txt。
+TensorFlow Lite、MediaPipe BlazeFace、MoveNet Lightning 相关许可见 TensorFlow-LICENSE.txt 与 MediaPipe-LICENSE.txt。
+依赖、模型原始地址和文件摘要见 research/dependencies.txt。
+项目地址 https://github.com/Kevin0412/JieyuanCamera

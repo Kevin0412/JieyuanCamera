@@ -1,0 +1,53 @@
+dragon4 https://i0.hdslb.com/bfs/article/5db3d5abfb055d9b2622305e3c7a92933bac0650.png
+dragon5 https://i0.hdslb.com/bfs/article/7fe9f1405b515a57f5f5067c0e4ef04137c66ad9.png
+dragon6 https://i0.hdslb.com/bfs/article/16a7e65bcd78a72b72f2dbde9a14fe1fa3ee2cc3.png
+dragon7 https://i0.hdslb.com/bfs/article/6f0cb117522af5dc3efc484083f117c526bc27d4.png
+heroamiya1 https://raw.githubusercontent.com/RICC-Without-Closure/ArknightsEmojisStickersIcons/HEAD/images/foolsday-amiya/pic_foolamiya_01_battle.png
+heroamiya3 https://raw.githubusercontent.com/RICC-Without-Closure/ArknightsEmojisStickersIcons/HEAD/images/foolsday-amiya/pic_foolamiya_03_battle.png
+herowisdel1 https://raw.githubusercontent.com/RICC-Without-Closure/ArknightsEmojisStickersIcons/HEAD/images/foolsday-wisdel/pic_foolwisdel_01_battle.png
+herowisdel3 https://raw.githubusercontent.com/RICC-Without-Closure/ArknightsEmojisStickersIcons/HEAD/images/foolsday-wisdel/pic_foolwisdel_03_battle.png
+herodoctor1 https://raw.githubusercontent.com/RICC-Without-Closure/ArknightsEmojisStickersIcons/HEAD/images/foolsday-doctor/pic_fooldoctor_01_battle.png
+relic1 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_1.png
+relic2 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_2.png
+relic3 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_3.png
+relic4 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_4.png
+relic5 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_5.png
+relic6 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_6.png
+relic7 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_7.png
+relic8 https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/cn/assets/dyn/arts/ui/rogueliketopic/itempic/rogue_5_relic_final_8.png
+dragon10 https://i0.hdslb.com/bfs/article/46e2af8588ca904ec1a7dadf6b935fdaf68a4e45.png
+dragon11 https://i0.hdslb.com/bfs/article/fe6406ed9a8e56fc56b843de35f5b10be4fdc6c9.png
+dragon12 https://i0.hdslb.com/bfs/article/10cabc012c6e69c355bc26bd23078bf8b7bbf0f6.png
+dragon13 https://i0.hdslb.com/bfs/article/67dadc9215bae3fc75a72ee594eae5e78f92d766.png
+dragon14 https://i0.hdslb.com/bfs/article/d2f8b2a93ba6da8cdafb2d173fd293fac1ba7a19.png
+dragon15 https://i0.hdslb.com/bfs/article/4f6748df2c7a6a96b375658c6e9283eb31778136.png
+foe2125 小八界 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2125_dylnpp.png
+foe2101 便符 NORMAL https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2101_dyspll.png
+foe2102 皮书生 NORMAL https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2102_dytmbr.png
+foe2103 平剑客 NORMAL https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2103_dykens.png
+foe2104 靳天师 NORMAL https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2104_dycast.png
+foe2105 似兽 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2105_dyrnge.png
+foe2106 怪葫芦 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2106_dyremy.png
+foe2122 梁 NORMAL https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2122_dybgzd.png
+foe2129 怨骸 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2129_dylong.png
+foe2130 敛傲 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2130_dyswrd.png
+foe2131 愠怒 ELITE https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2131_dyfire.png
+foe2107 坎某人 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2107_dycant.png
+foe2108 夕娥 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2108_dypryg.png
+foe2109 双月共主 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2109_dypry2.png
+foe2114 玉双剑 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2114_dylbgg.png
+foe2112 枣大刀 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2112_dyhlgy.png
+foe2110 炭长矛 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2110_dyyrzf.png
+foe2115 昭烈君 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2115_dylbg2.png
+foe2113 文衡君 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2113_dyhlg2.png
+foe2111 桓君 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2111_dyyrz2.png
+foe2116 师祖 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2116_dyyysg.png
+foe2117 太公 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2117_dyyys2.png
+foe2118 易 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2118_dylbhm.png
+foe2119 “岁” BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2119_dyshhj.png
+foe2120 “望” BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2120_dywqgs.png
+foe2123 后兽 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2123_dyjsww.png
+foe2124 矩兽 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2124_dyjsfg.png
+foe2128 身形 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2128_dysuib.png
+foe2126 朔壳 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2126_dycyue.png
+foe2127 妄躯 BOSS https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/enemy/enemy_2127_dysuih.png
