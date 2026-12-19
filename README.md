@@ -1,5 +1,11 @@
 # 界园相机 · Jieyuan Camera
 
+| 输入 | 界园滤镜 |
+|:--:|:--:|
+| ![中国园林原图](samples/input/china.jpg) | ![处理后](samples/output/china.jpg) |
+
+图片来自 danielbuechele，已缩放和调色，详见 [CC BY 2.0 署名](samples/China-license.txt)。
+
 一款受《明日方舟》「岁的界园志异」启发的 Android 同人相机。取景时就能看到界园滤镜，也可以导入照片慢慢调色。图像处理和人像定位均在本机完成。
 
 **[下载 Android 安装包](https://github.com/Kevin0412/JieyuanCamera/releases/latest)**　·　[查看样片](samples/output)　·　[编译与验证](#编译与验证)　·　[素材与许可](NOTICE.md)
@@ -53,12 +59,6 @@ lab/run garden samples/input/china.jpg build-example.jpg 1 1
 ```
 
 最后两个数分别控制滤镜强度和颗粒倍率。九组公开输入和输出在 [samples](samples/) 中。训练脚本与完整配对评测需要自行准备数据，仓库不包含私人原片、参考成片或设备日志。
-
-| 输入 | 界园滤镜 |
-|:--:|:--:|
-| ![中国园林原图](samples/input/china.jpg) | ![处理后](samples/output/china.jpg) |
-
-图片来自 danielbuechele，已缩放和调色，详见 [CC BY 2.0 署名](samples/China-license.txt)。
 
 ## 贡献和授权
 
