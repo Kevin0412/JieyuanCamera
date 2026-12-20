@@ -155,7 +155,12 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         }
         TextView reset=txt("恢复初始调色",14,PINK);reset.setOnClickListener(v->{resetTone();d.dismiss();});add(content,reset,-1,44,0);
         add(content,txt("双指变焦   ·   轻触测光   ·   上下滑动调曝光\n长按快门换钱面   ·   按住半圆对比原图",12,MUTED),-1,58,0);
-        add(content,txt(label.getText().toString(),12,MUTED),-1,28,0);d.show();
+        add(content,txt(label.getText().toString(),12,MUTED),-1,28,0);
+        try{
+            android.content.pm.PackageInfo info=getPackageManager().getPackageInfo(getPackageName(),0);
+            add(content,txt("界园相机  "+info.versionName+"  ("+info.getLongVersionCode()+")",12,MUTED),-1,28,0);
+        }catch(PackageManager.NameNotFoundException ignored){}
+        d.show();
     }
     void icon(TextView v,String key,int size,int color){
         v.setCompoundDrawables(null,null,null,null);
