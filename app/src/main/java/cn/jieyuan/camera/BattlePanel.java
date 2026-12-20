@@ -14,7 +14,7 @@ final class BattlePanel {
     final Battle battle;
     final SharedPreferences presets;
     LinearLayout panel,thumbs;
-    TextView subject,settings;
+    TextView subject,settings,hint,reset;
     final Bitmap[] previews=new Bitmap[Battle.names.length];
     int section;
     final String[] sections={"人物","状态条","元素"};
@@ -42,9 +42,14 @@ final class BattlePanel {
         TextView clear=m.txt("全部清除",13,Main.PINK);clear.setOnClickListener(v->off());m.add(foot,clear,0,42,1);
         settings=m.txt("",13,Main.JADE);settings.setOnClickListener(v->edit());m.add(foot,settings,0,42,1);
         TextView library=m.txt("我的组合",13,Main.PAPER);library.setOnClickListener(v->library());m.add(foot,library,0,42,1);
+        LinearLayout help=m.row();
+        hint=m.txt("",12,Main.MUTED);m.add(help,hint,0,34,1);
+        reset=m.txt("恢复自动",12,Main.JADE);
+        reset.setOnClickListener(v->m.hud.pick.reset());m.add(help,reset,79,34,0);
+        m.add(panel,help,-1,34,0);
         m.add(panel,foot,-1,42,0);
         m.holder.addView(panel,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));
-        inset(166);render();m.update();
+        inset(200);render();m.update();
         if(m.animations&&android.animation.ValueAnimator.areAnimatorsEnabled()){
             panel.setTranslationY(m.dp(42));panel.setAlpha(.25f);panel.animate().alpha(1).translationY(0).setDuration(180).start();
         }
@@ -61,15 +66,21 @@ final class BattlePanel {
     void mark(){if(m.photo!=null)m.mark();}
     void hide(){
         if(!shown())return;
-        m.holder.removeView(panel);panel=null;inset(0);
+        m.holder.removeView(panel);panel=null;m.hud.pick.cancel();inset(0);
         if(!battle.any()&&m.hud.charm)m.hud.setCharm(false);
         m.update();
     }
-    void off(){if(battle.any())mark();battle.clear();m.hud.setCharm(false);hide();m.update();}
+    void off(){if(battle.any()||battle.pinned())mark();battle.clear();m.hud.setCharm(false);hide();m.update();}
     void refresh(){if(m.engine!=null)m.engine.refresh();m.hud.invalidate();}
+    void updateHint(){
+        boolean fixed=battle.actors[battle.selected].fixed();
+        reset.setVisibility(fixed?View.VISIBLE:View.GONE);
+        hint.setText(fixed?"已固定 · 拖框移动，拖圆点缩放":"轻点人脸选人 · 长按画面手动标记");
+    }
     void render(){
         if(!shown())return;
         Battle.Actor a=battle.actors[battle.selected];
+        updateHint();
         subject.setText("人像 "+(battle.selected+1)+" ▾");
         LinearLayout head=(LinearLayout)panel.getChildAt(0);
         for(int j=0;j<3;j++){
@@ -100,14 +111,16 @@ final class BattlePanel {
     }
     void pickFace(){
         LinearLayout box=m.column();box.setPadding(m.dp(17),m.dp(12),m.dp(17),m.dp(12));
-        AlertDialog d=m.bottom(box);
+        ScrollView scroll=new ScrollView(m);scroll.addView(box);
+        AlertDialog d=m.bottom(scroll);
         m.add(box,m.txt("选择人物",18,Main.PAPER),-1,38,0);
-        m.add(box,m.txt("入镜时按画面从左至右编号",12,Main.MUTED),-1,28,0);
-        Charm.Anchor[] seen=m.engine==null?new Charm.Anchor[4]:m.engine.charm.faces;
-        for(int i=0;i<4;i++){
+        m.add(box,m.txt("轻点画面选人，长按手动标记",12,Main.MUTED),-1,28,0);
+        Charm.Anchor[] seen=m.engine==null?new Charm.Anchor[Battle.COUNT]:m.engine.charm.faces;
+        for(int i=0;i<Battle.COUNT;i++){
             int k=i;int n=Integer.bitCount(battle.actors[i].mask);
-            TextView v=m.txt("人像 "+(i+1)+"    "+(seen[i]==null?"未入镜":"已定位")+"    "+n+" 个特效",14,Main.PAPER);
-            m.tab(v,i==battle.selected);m.add(box,v,-1,46,0);v.setOnClickListener(t->{battle.selected=k;d.dismiss();render();});
+            if(i>=4&&seen[i]==null&&!battle.actors[i].fixed()&&n==0&&i!=battle.selected)continue;
+            TextView v=m.txt("人像 "+(i+1)+"    "+(battle.actors[i].fixed()?"已固定":seen[i]==null?"未入镜":"已定位")+"    "+n+" 个特效",14,Main.PAPER);
+            m.tab(v,i==battle.selected);m.add(box,v,-1,46,0);v.setOnClickListener(t->{m.hud.pick.cancel();battle.selected=k;d.dismiss();render();});
         }
         d.show();
     }
@@ -186,14 +199,20 @@ final class BattlePanel {
                 EditText input=new EditText(m);input.setSingleLine();input.setHint("组合名称");
                 new AlertDialog.Builder(m).setTitle("保存特效组合").setView(input).setPositiveButton("保存",(a,b)->{
                     String name=input.getText().toString().trim();String key=name.isEmpty()?"组合 "+names.size():name;
-                    Runnable save=()->{presets.edit().putString(key,battle.pack()).apply();m.notice("已保存 · "+key);};
+                    Runnable save=()->{presets.edit().putString(key,battle.pack(false)).apply();m.notice("已保存 · "+key);};
                     if(presets.contains(key))new AlertDialog.Builder(m).setMessage("覆盖同名组合？").setPositiveButton("覆盖",(x,y)->save.run()).setNegativeButton("取消",null).show();
                     else save.run();
                 }).setNegativeButton("取消",null).show();
             }else{
                 String key=names.get(i);
                 new AlertDialog.Builder(m).setTitle(key).setPositiveButton("套用",(x,y)->{
-                    try{mark();battle.restore(presets.getString(key,""));render();}catch(Exception e){m.notice("组合无法载入");}
+                    try{mark();m.hud.pick.cancel();synchronized(battle){
+                        Battle.Actor[] old=battle.actors;
+                        battle.restore(presets.getString(key,""));
+                        for(int j=0;j<old.length;j++){
+                            Battle.Actor a=battle.actors[j];a.px=old[j].px;a.py=old[j].py;a.pw=old[j].pw;
+                        }
+                    }render();}catch(Exception e){m.notice("组合无法载入");}
                 }).setNeutralButton("删除",(x,y)->new AlertDialog.Builder(m).setMessage("确认删除该组合？").setPositiveButton("删除",(u,v)->presets.edit().remove(key).apply()).setNegativeButton("取消",null).show()).setNegativeButton("取消",null).show();
             }
         }).show();

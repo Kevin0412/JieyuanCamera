@@ -53,8 +53,8 @@ final class Charm {
     boolean fallback;
     int mode;
     ByteBuffer readback;
-    boolean on,working;
-    int version;
+    volatile boolean on; boolean working;
+    volatile int version;
     long next,hardwareTime;
     volatile Anchor[] faces=new Anchor[Battle.COUNT];
     Anchor[] shutter;
@@ -64,7 +64,9 @@ final class Charm {
     BattlePaint painter;
     int program,texture;
     Charm(Engine e){engine=e;}
+    volatile Bitmap tapImage;
     void reset(){
+        tapImage=null;
         faces=new Anchor[Battle.COUNT];shutter=null;version++;next=hardwareTime=0;
         if(engine.ui.hud!=null)engine.ui.hud.postInvalidate();
     }
@@ -103,7 +105,7 @@ final class Charm {
                 old.eyeX*.4f+a.eyeX*.6f,old.eyeY*.4f+a.eyeY*.6f);
             next[i].smoothBody(old,a);
         }
-        for(int i=0;i<next.length&&!found.isEmpty();i++)if(next[i]==null)next[i]=found.remove(0);
+        for(int i=0;i<next.length&&!found.isEmpty();i++)if(next[i]==null&&!engine.ui.battle.actors[i].fixed())next[i]=found.remove(0);
         int before=count();faces=next;if(count()!=before)engine.ui.hud.postInvalidate();
     }
     static float u(Anchor a,int t){return t==90?1-a.y:t==270?a.y:t==180?1-a.x:a.x;}
@@ -190,7 +192,7 @@ final class Charm {
                     found.add(new Anchor(x,y,largest*2.36f/Math.min(a,b)));
                 }
                 small.recycle();}
-                locate(src,angle,found,false);src.recycle();
+                locate(src,angle,found,false);if(rev==version&&on)tapImage=src;else src.recycle();
             }catch(RuntimeException|LinkageError e){Log.w("Garden","Local detector unavailable",e);}
 
             engine.worker.post(()->{
@@ -212,7 +214,7 @@ final class Charm {
                 engine.worker.post(()->{
                     if(rev!=version||!on||engine.closed)return;
                     update(matches);engine.refresh();
-                    if(count()==0)engine.ui.notice("未找到正脸，可用贴纸自由放置");
+                    if(count()==0)engine.ui.notice("轻点人脸重试，或长按画面手动标记");
                 });
             }catch(Exception|LinkageError e){engine.ui.notice("无法定位人脸");}
             finally{copy.recycle();}
@@ -222,9 +224,21 @@ final class Charm {
         if(positions==null)return;
         synchronized(state){
             if(!engine.album&&state==engine.ui.battle)state.tick(positions);
-            for(int i=0;i<positions.length;i++)if(positions[i]!=null&&state.actors[i].mask!=0)
-                draw(g,positions[i],state.actors[i],i);
+            for(int i=0;i<positions.length;i++)paintTarget(g,positions[i],state.actors[i],i);
         }
+    }
+    boolean hasTarget(){
+        Battle b=engine.ui.battle;
+        for(int i=0;i<Battle.COUNT;i++)if(b.actors[i].mask!=0&&(faces[i]!=null||b.actors[i].fixed()))return true;
+        return false;
+    }
+    void paintTarget(Gpu g,Anchor face,Battle.Actor actor,int i){
+        if(actor.mask==0)return;
+        if(actor.fixed()){
+            float x=!engine.album&&engine.front?1-actor.px:actor.px;
+            face=new Anchor(x,actor.py,actor.pw);
+        }
+        if(face!=null)draw(g,face,actor,i);
     }
     void draw(Gpu g,Anchor a,Battle.Actor actor,int i){
         try{
@@ -236,7 +250,7 @@ final class Charm {
             float size=a.width*Math.min(g.width,g.height);
             int t=g.rotation;
             float w=t%180==0?g.width:g.height,h=t%180==0?g.height:g.width;
-            float x=u(a,t)*w,y=v(a,t)*h;
+            float x=(actor.fixed()?a.x:u(a,t))*w,y=(actor.fixed()?a.y:v(a,t))*h;
             float bar=Math.min(w*.8f,size*Math.max(1.36f,Math.min(2.2f,a.below*.32f)));
             float sign=!engine.album&&engine.front&&!g.mirror?-1:1;
             for(int group=0;group<2;group++){
@@ -284,8 +298,7 @@ final class Charm {
         try{
             Battle state=engine.ui.battle;
             synchronized(state){
-                for(int i=0;i<faces.length;i++)if(faces[i]!=null&&state.actors[i].mask!=0)
-                    draw(g,faces[i],state.actors[i],i);
+                for(int i=0;i<faces.length;i++)paintTarget(g,faces[i],state.actors[i],i);
             }
         }finally{outW=outH=0;}
     }

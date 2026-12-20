@@ -5,7 +5,7 @@ import org.json.*;
 
 /** Per-face photographic layers. Timing only drives the preview, never gameplay. */
 final class Battle {
-    static final int COUNT=4, SEAL=0, ICE=1, STARS=2, COLD=3, MUTE=4, HP=5, SP=6, READY=7,
+    static final int COUNT=32, SEAL=0, ICE=1, STARS=2, COLD=3, MUTE=4, HP=5, SP=6, READY=7,
         AMMO=8, CHARGE=9, STOP=10, ELEMENT=11, DRAGON=16, SLEEP=17;
     static final int LOWER=(1<<HP)|(1<<SP)|(1<<AMMO)|(31<<ELEMENT);
     static boolean lower(int i){return (LOWER&(1<<i))!=0;}
@@ -21,6 +21,9 @@ final class Battle {
     static final String[] names={"便符","冻结","晕眩","寒冷","沉默","生命条","技力条","技能就绪","弹药","充能","技能停止","神经","侵蚀","灼燃","凋亡","狂躁","龙泡泡","睡眠","恐惧","战栗","缴械","麻痹"};
     static final class Actor {
         int mask,focus;
+        // Normalized screen position and width as a fraction of the short edge.
+        float px,py,pw;
+        boolean fixed(){return pw>0;}
         int capacity=20, rounds=15, charges=3, chargeLimit=3;
         // One interval is one filled SP gauge. The last interval holds a full stack.
         private float cycle(){return (charges+(charges==chargeLimit?0:sp)+clock/2f)%(chargeLimit+1);}
@@ -123,21 +126,36 @@ final class Battle {
     long last;
     Battle(){clear();}
     synchronized void clear(){selected=0;last=0;for(int i=0;i<COUNT;i++)actors[i]=new Actor();}
+    synchronized boolean pinned(){for(Actor a:actors)if(a.fixed())return true;return false;}
     synchronized boolean any(){for(Actor a:actors)if(a.mask!=0)return true;return false;}
     synchronized void tick(Charm.Anchor[] faces){
         long now=SystemClock.elapsedRealtime();
         float dt=Math.min(.15f,(now-last)/1000f);last=now;
-        for(int i=0;i<COUNT;i++)if(faces[i]!=null&&actors[i].dynamic)actors[i].clock+=dt;
+        for(int i=0;i<COUNT;i++)if((faces[i]!=null||actors[i].fixed())&&actors[i].dynamic)actors[i].clock+=dt;
     }
-    synchronized String pack(){
+    String pack(){return pack(true);}
+    synchronized String pack(boolean positions){
         JSONArray array=new JSONArray();
-        try{for(Actor a:actors)array.put(a.pack());}catch(JSONException e){throw new IllegalStateException(e);}
+        try{for(Actor a:actors){
+            JSONObject item=a.pack();
+            if(positions&&a.fixed())item.put("pin",new JSONArray().put(a.px).put(a.py).put(a.pw));
+            array.put(item);
+        }}catch(JSONException e){throw new IllegalStateException(e);}
         return array.toString();
     }
     synchronized void restore(String text){
         try{
             JSONArray array=new JSONArray(text);Actor[] next=new Actor[COUNT];
-            for(int i=0;i<COUNT;i++)next[i]=new Actor(array.getJSONObject(i));
+            if(array.length()!=4&&array.length()!=COUNT)throw new JSONException("slots");
+            for(int i=0;i<COUNT;i++){
+                if(i>=array.length()){next[i]=new Actor();continue;}
+                JSONObject item=array.getJSONObject(i);
+                Actor a=next[i]=new Actor(item);
+                JSONArray pin=item.optJSONArray("pin");
+                if(pin!=null){
+                    a.px=(float)pin.getDouble(0);a.py=(float)pin.getDouble(1);a.pw=(float)pin.getDouble(2);
+                }
+            }
             actors=next;
         }catch(JSONException e){throw new IllegalArgumentException("预设损坏",e);}
     }

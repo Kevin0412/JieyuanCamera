@@ -32,6 +32,7 @@ final class GardenHud extends View {
     }
     ArrayList<Lenses.Lens> lenses;
     Lenses.Lens selected;
+    final PortraitPick pick=new PortraitPick(this);
     GardenHud(Main main){
         super(main);m=main;p.setTypeface(Typeface.DEFAULT_BOLD);
         grid=m.getPreferences(0).getBoolean("grid",false);
@@ -176,21 +177,7 @@ final class GardenHud extends View {
             if(countdown>0)text(c,""+countdown,w/2,h/2,54,Main.PAPER);
         }
         if(m.effects.shown()&&!m.compare.isPressed()&&m.engine!=null){
-            Charm tracker=m.engine.charm;
-            Charm.Anchor[] pts=tracker.faces;
-            RectF area=m.photo==null?frame:m.art.area;
-            if(pts[m.battle.selected]==null){
-                text(c,m.photo==null?"等待人像入镜":"未定位此人",w/2,d(20),12,Main.PAPER);
-            }
-            if(tracker.count()>1)for(int j=0;j<pts.length;j++){
-                Charm.Anchor pt=pts[j];if(pt==null)continue;
-                float x=area.left+area.width()*tracker.displayX(pt);
-                float y=area.top+area.height()*tracker.displayY(pt);
-                x=Math.max(d(12),x-pt.width*Math.min(area.width(),area.height())*.74f);
-                boolean current=j==m.battle.selected;
-                p.setStyle(Paint.Style.FILL);p.setColor(current?Main.JADE:0x990d1218);c.drawCircle(x,y,d(10),p);
-                text(c,""+(j+1),x,y,12,current?Main.INK:Main.PAPER);
-            }
+            pick.draw(c);
             if(m.photo==null)postInvalidateDelayed(90);
         }
         if(m.compare.isPressed())chip(c,"原图",w/2,d(24),d(66),false,()->{});
@@ -198,6 +185,7 @@ final class GardenHud extends View {
         animateCoins(c);
     }
     public boolean onTouchEvent(MotionEvent e){
+        if(m.effects.shown()&&!m.busy)return pick.touch(e);
         if(m.photo!=null){
             if(roll!=0){roll=0;invalidate();return true;}
             if(charm&&m.art.active==null&&!m.effects.shown()&&e.getY()<d(48)&&e.getX()>getWidth()-d(108)){

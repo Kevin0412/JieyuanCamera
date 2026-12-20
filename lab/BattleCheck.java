@@ -3,7 +3,7 @@ import static cn.jieyuan.camera.Battle.*;
 public class BattleCheck {
     public static void main(String[] args) {
         Battle b=new Battle();
-        assert !b.any() && b.actors.length==4;
+        assert !b.any() && b.actors.length==32;
         Actor a=b.actors[0],other=b.actors[1];
         a.toggle(SEAL);
         assert a.mask==1 && other.mask==0;
@@ -71,6 +71,6 @@ public class BattleCheck {
             Actor solo=new Actor();solo.toggle(i);
             assert solo.mask==(1<<i);solo.toggle(i);assert solo.mask==0;
         }
-        System.out.println("OK "+names.length+" camera layers, linked transforms, skill combinations, four slots, stacking, isolated timing, exclusive icons and reset");
+        System.out.println("OK "+names.length+" camera layers, linked transforms, skill combinations, 32 slots, stacking, isolated timing, exclusive icons and reset");
     }
 }

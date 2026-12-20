@@ -76,7 +76,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         to.push(now);String[] bits=from.pop().split("[|]");
         art.restore(bits[0]);
         if(bits.length>3){
-            battle.restore(bits[3]);
+            hud.pick.cancel();battle.restore(bits[3]);
             boolean track=battle.any()||effects.shown();
             if(track!=hud.charm)hud.setCharm(track);
             // Restoring replaces Actor objects. Rebind the open strip before the next tap.
@@ -438,8 +438,8 @@ public class Main extends Activity implements SurfaceHolder.Callback {
     }
     void perform(){
         Engine e=engine;if(busy||e==null)return;effects.hide();
-        if(photo!=null&&battle.any()&&e.charm.count()==0){
-            notice("未定位人像，请清除特效或等待识别");return;
+        if(photo!=null&&battle.any()&&!e.charm.hasTarget()){
+            effects.show();notice("轻点人脸定位，或长按画面手动标记");return;
         }
         if(video&&photo==null&&!recording&&!allowed(Manifest.permission.RECORD_AUDIO)&&!getPreferences(0).getBoolean("micAsked",false)){
             getPreferences(0).edit().putBoolean("micAsked",true).apply();requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},2);return;
