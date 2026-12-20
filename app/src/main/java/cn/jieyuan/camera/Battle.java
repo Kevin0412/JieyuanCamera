@@ -8,6 +8,11 @@ final class Battle {
     static final int COUNT=4, SEAL=0, ICE=1, STARS=2, COLD=3, MUTE=4, HP=5, SP=6, READY=7,
         AMMO=8, CHARGE=9, STOP=10, ELEMENT=11, DRAGON=16, SLEEP=17;
     static final int LOWER=(1<<HP)|(1<<SP)|(1<<AMMO)|(31<<ELEMENT);
+    static boolean lower(int i){return (LOWER&(1<<i))!=0;}
+    static boolean above(int i){return i==STARS||i==COLD||i==MUTE||i==READY||i==CHARGE||i==STOP||i>SLEEP;}
+    // Use a stable slot even when its representative layer is hidden.
+    static int group(int i){return lower(i)?HP:above(i)?READY:i;}
+    static final int SKILL_ICONS=(1<<READY)|(1<<CHARGE)|(1<<STOP);
     // Measured in visible HP bar widths.
     static final int MAX_AMMO=40,MAX_CHARGES=7;
     static final float CHARGE_GAP=.21f,CHARGE_DIAMETER=.33f,CHARGE_DIGIT=.15f,AMMO_HEIGHT=.055f;
@@ -18,7 +23,7 @@ final class Battle {
         int mask,focus;
         int capacity=20, rounds=15, charges=3, chargeLimit=3;
         // One interval is one filled SP gauge. The last interval holds a full stack.
-        private float cycle(){return (charges+sp+clock/2f)%(chargeLimit+1);}
+        private float cycle(){return (charges+(charges==chargeLimit?0:sp)+clock/2f)%(chargeLimit+1);}
         void magazine(int max){
             capacity=Math.max(1,Math.min(MAX_AMMO,max));
             rounds=Math.min(rounds,capacity);
@@ -34,8 +39,16 @@ final class Battle {
             java.util.Arrays.fill(size,1);java.util.Arrays.fill(alpha,1);
             alpha[ICE]=.54f;
         }
+        float scale(int i){return size[group(i)];}
+        float offset(int i){return height[group(i)];}
+        float row(int i){
+            if(i>=ELEMENT&&i<DRAGON)return -RING_Y;
+            return (i==SP||i==AMMO)&&has(HP)?GAP:0;
+        }
         float progress(int i){
             if(i==HP)return hp;
+            if(has(READY))return 1;
+            if(has(STOP))return dynamic?1-(1-sp+clock/8f)%1f:sp;
             if(!has(CHARGE))return dynamic?(sp+clock/8f)%1f:sp;
             if(!dynamic)return charges==chargeLimit?1:sp;
             float phase=cycle();
@@ -51,16 +64,19 @@ final class Battle {
             if(i<0||i>=names.length)return;
             if(!has(i)){
                 if(i==AMMO||i==SP)mask&=~((1<<AMMO)|(1<<SP));
-                if(i==READY||i==STOP)mask&=~((1<<READY)|(1<<STOP));
+                if((SKILL_ICONS&(1<<i))!=0)mask&=~SKILL_ICONS;
+                if(i==AMMO)mask&=~((1<<READY)|(1<<CHARGE));
+                if(i==READY||i==CHARGE)mask&=~(1<<AMMO);
                 if(i==ICE||i==COLD)mask&=~((1<<ICE)|(1<<COLD));
                 if(i>=ELEMENT&&i<DRAGON)mask&=~(31<<ELEMENT);
             }
+            if(i==SP||i==AMMO||(SKILL_ICONS&(1<<i))!=0)clock=0;
             mask^=1<<i;
             focus=has(i)?i:mask!=0?Integer.numberOfTrailingZeros(mask):0;
         }
         JSONObject pack()throws JSONException{
             JSONArray layers=new JSONArray();
-            for(int i=0;i<names.length;i++)if(has(i))layers.put(new JSONArray().put(i).put(size[i]).put(height[i]).put(alpha[i]));
+            for(int i=0;i<names.length;i++)if(has(i))layers.put(new JSONArray().put(i).put(scale(i)).put(offset(i)).put(alpha[i]));
             return new JSONObject().put("layers",layers)
                 .put("rounds",rounds).put("capacity",capacity)
                 .put("charges",charges).put("chargeLimit",chargeLimit)
@@ -69,7 +85,7 @@ final class Battle {
         Actor(JSONObject p)throws JSONException{
             this();
             magazine(p.optInt("capacity",20));rounds=Math.min(capacity,Math.max(0,p.optInt("rounds",15)));
-            limit(p.optInt("chargeLimit",3));charges=Math.min(chargeLimit,Math.max(1,p.optInt("charges",3)));
+            limit(p.optInt("chargeLimit",3));charges=Math.min(chargeLimit,Math.max(0,p.optInt("charges",3)));
             loss=Math.max(0,Math.min(1,(float)p.optDouble("loss",.5)));
             if(!p.has("layers")){
                 if(!p.optBoolean("on",false))return;
@@ -84,10 +100,19 @@ final class Battle {
                 return;
             }
             JSONArray l=p.getJSONArray("layers");
+            int seen=0;
             for(int j=0;j<l.length();j++){
                 JSONArray r=l.getJSONArray(j);int i=r.getInt(0);
                 if(i<0||i>=names.length)continue;
-                toggle(i);size[i]=(float)r.getDouble(1);height[i]=(float)r.getDouble(2);alpha[i]=(float)r.getDouble(3);
+                toggle(i);
+                // Older presets stored independent transforms. Prefer HP, then the first visible row.
+                int g=group(i);
+                if(i==g||(seen&(1<<g))==0){
+                    size[g]=Math.max(.5f,Math.min(1.5f,(float)r.getDouble(1)));
+                    height[g]=Math.max(-100,Math.min(100,(float)r.getDouble(2)));
+                    seen|=1<<g;
+                }
+                alpha[i]=(float)r.getDouble(3);
             }
             dynamic=p.getBoolean("dynamic");hp=(float)p.getDouble("hp");sp=(float)p.getDouble("sp");clock=(float)p.optDouble("clock",0);
             int f=p.optInt("focus");if(f>=0&&f<names.length&&has(f))focus=f;

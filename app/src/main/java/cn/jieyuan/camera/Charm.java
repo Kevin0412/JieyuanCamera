@@ -244,23 +244,28 @@ final class Charm {
                 if((actor.mask&(lower?Battle.LOWER:~Battle.LOWER))==0)continue;
                 float cx=x,cy=y,unit=size/200f;
                 if(lower){
-                    unit=bar/BattlePaint.W;
                     float below=a.poseTime!=0?a.below:1.38f;
-                    float margin=bar*.53f;
+                    // Transform the whole lower texture once, including all row gaps.
+                    float width=Math.min(Math.min(w,h)/1.06f,bar*actor.scale(Battle.HP));
+                    unit=width/BattlePaint.W;
+                    float margin=Math.min(w/2,width*.53f);
                     cx=Math.max(margin,Math.min(w-margin,x+size*a.across));
-                    cy=Math.min(h-.105f*bar,y+size*below+Battle.FOOT_GAP*bar);
+                    float dy=actor.offset(Battle.HP)*bar/BattlePaint.W;
+                    float top=(actor.mask&(31<<Battle.ELEMENT))!=0?Battle.RING_Y+Battle.RING_IMAGE/2:.03f;
+                    float base=Math.min(h-.105f*width,y+size*below+Battle.FOOT_GAP*bar);
+                    cy=Math.max(top*width,Math.min(h-.105f*width,base+dy));
                 }
-                boolean charge=actor.has(Battle.CHARGE)&&!actor.has(Battle.READY)&&!actor.has(Battle.STOP);
+                boolean charge=actor.has(Battle.CHARGE)&&actor.amount(Battle.CHARGE)>0;
                 float clearance=charge?Battle.CHARGE_GAP:Battle.HEAD_GAP;
                 float head=Math.max(-.78f*size-clearance*bar,-y+.235f*bar)/unit;
                 head=Math.min(-45,head);
                 canvas.drawColor(0,PorterDuff.Mode.CLEAR);
                 float ratio=bar*200/(size*BattlePaint.W);
                 float extent=320;
-                if(!lower)for(int n=0;n<Battle.names.length;n++)if(actor.has(n)&&painter.above(n)){
+                if(!lower)for(int n=0;n<Battle.names.length;n++)if(actor.has(n)&&Battle.above(n)){
                     float radius=n==Battle.READY?Battle.READY_IMAGE*BattlePaint.W*ratio*.5f:
                         n==Battle.CHARGE?Battle.CHARGE_DIAMETER*BattlePaint.W*ratio*.5f+4:60;
-                    extent=Math.max(extent,Math.abs(head+actor.height[n])+radius*actor.size[n]+2);
+                    extent=Math.max(extent,Math.abs(head+actor.offset(n))+radius*actor.scale(n)+2);
                 }
                 float factor=extent/320;
                 canvas.save();canvas.scale(1/factor,1/factor,320,320);

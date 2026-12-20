@@ -84,7 +84,12 @@ final class BattlePaint {
             default:return 76;
         }
     }
-    boolean above(int i){return i==STARS||i==COLD||i==MUTE||i==READY||i==CHARGE||i==STOP||i>SLEEP;}
+    // Reserve space for the widest visible icon in each slot.
+    private float iconScale(int i,int count,float ratio){
+        if(count==1)return i==READY||i==CHARGE?ratio:1;
+        float natural=i==READY||i==CHARGE?Math.min(1.13f,ratio):1;
+        return Math.min(natural,Math.min(97,270f/count)/(width(i)+10));
+    }
     void paint(Canvas c,Actor a,Charm.Anchor face,float head,boolean lower,float sign,float barScale){
         int count=0,slot=0;
         for(int i=0;i<names.length;i++)if(a.has(i)&&above(i)&&(i!=CHARGE||a.amount(CHARGE)>0))count++;
@@ -94,24 +99,24 @@ final class BattlePaint {
             if(n==ICE||n==SLEEP)continue;
             int i=n==-2?ICE:n==-1?SLEEP:n;
             if(!a.has(i)||(i==CHARGE&&a.amount(CHARGE)==0)||lower!=((LOWER&(1<<i))!=0))continue;
-            c.save();c.translate(0,a.height[i]);
+            c.save();if(!lower)c.translate(0,a.offset(i));
             p.setAlpha(Math.round(255*a.alpha[i]));
             if(i==SEAL){
                 c.translate(sign*200*face.eyeX,200*face.eyeY);c.rotate(sign*face.roll);
                 c.translate(sign*face.yaw*40,-23);
                 c.skew(-.16f*sign*face.yaw,0);c.scale(1-.42f*Math.abs(face.yaw),1);
             }else if(i==ICE||i==SLEEP)c.rotate(sign*face.roll);
-            else if(i==HP||i==SP||i==AMMO){
-                c.translate(0,i!=HP&&a.has(HP)?W*GAP:0);
-            }else if(i>=ELEMENT&&i<DRAGON)c.translate(0,-W*RING_Y);
+            else if(lower){
+                c.translate(0,W*a.row(i));
+            }
             else if(i==DRAGON)c.translate(108,89);
             else{
                 float step=Math.min(97,270f/count);
-                c.translate((slot++-(count-1)*.5f)*step,head);
-                if(count>3)c.scale(step/80,step/80);
-                else if(i==READY||i==CHARGE){float f=count==1?barScale:Math.min(1.13f,barScale);c.scale(f,f);}
+                c.translate((slot++-(count-1)*.5f)*step*a.scale(i),head);
+                float f=iconScale(i,count,barScale);c.scale(f,f);
             }
-            c.scale(a.size[i],a.size[i]);layer(c,i,a);c.restore();
+            if(!lower)c.scale(a.scale(i),a.scale(i));
+            layer(c,i,a);c.restore();
         }
         p.setAlpha(255);c.restore();
     }
@@ -126,6 +131,11 @@ final class BattlePaint {
             Rect band=new Rect(0,6,back.getWidth(),16);
             c.drawBitmap(back,band,dest,p);
             c.clipRect(-w/2,-half,(a.progress(i)-.5f)*w,half);
+            if(i==SP&&a.has(STOP)){
+                int alpha=p.getAlpha();
+                ammoPaint.setAlpha(alpha);c.drawRect(dest,ammoPaint);ammoPaint.setAlpha(255);
+                return;
+            }
             band.right=image[i].getWidth();
             c.drawBitmap(image[i],band,dest,p);
             return;

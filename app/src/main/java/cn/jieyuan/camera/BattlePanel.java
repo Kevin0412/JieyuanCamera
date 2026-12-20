@@ -81,7 +81,7 @@ final class BattlePanel {
             LinearLayout item=m.column();
             ImageView photo=new ImageView(m);if(i==Battle.AMMO||i==Battle.CHARGE){
                 Battle.Actor icon=new Battle.Actor();
-                icon.magazine(a.capacity);icon.rounds=a.rounds;icon.charges=a.charges;
+                icon.magazine(a.capacity);icon.rounds=a.rounds;icon.charges=Math.max(1,a.charges);
                 photo.setImageBitmap(m.painting.thumb(i,icon));
             }else photo.setImageBitmap(previews[i]);
             photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -124,12 +124,10 @@ final class BattlePanel {
     void counts(LinearLayout box,Battle.Actor a,boolean ammo){
         SeekBar[] sliders={new SeekBar(m),new SeekBar(m)};
         TextView[] values={m.txt("",14,Main.JADE),m.txt("",14,Main.JADE)};
-        int min=ammo?0:1;
         Runnable sync=()->{
             int total=ammo?a.capacity:a.chargeLimit,now=ammo?a.rounds:a.charges;
-            sliders[0].setProgress(total-1);sliders[1].setMax(total-min);sliders[1].setProgress(now-min);
+            sliders[0].setProgress(total-1);sliders[1].setMax(total);sliders[1].setProgress(now);
             values[0].setText(""+total);values[1].setText(""+now);
-            sliders[1].setEnabled(total>min);
         };
         for(int n=0;n<2;n++){
             int index=n;
@@ -144,7 +142,7 @@ final class BattlePanel {
                     if(!user)return;
                     synchronized(battle){
                         if(index==0){if(ammo)a.magazine(value+1);else a.limit(value+1);}
-                        else if(ammo)a.rounds=value;else a.charges=value+1;
+                        else if(ammo)a.rounds=value;else a.charges=value;
                         a.clock=0;sync.run();
                     }
                     refresh();
@@ -163,15 +161,20 @@ final class BattlePanel {
         TextView t=m.txt("人像 "+(battle.selected+1)+"   /   "+Battle.names[k],16,Main.PAPER);t.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
         m.add(title,t,0,44,1);TextView done=m.txt("完成",14,Main.JADE);done.setOnClickListener(v->d.dismiss());m.add(title,done,52,44,0);m.add(box,title,-1,44,0);
         if(k==Battle.AMMO||k==Battle.CHARGE)counts(box,a,k==Battle.AMMO);
-        control(box,"大小",Math.round((a.size[k]-.5f)*100),n->a.size[k]=.5f+.01f*n);
-        control(box,"上下",Math.round(a.height[k]/2+50),n->a.height[k]=2*n-100);
+        int g=Battle.group(k);
+        if(Battle.lower(k)||Battle.above(k))
+            m.add(box,m.txt(Battle.lower(k)?"生命、技力、弹药和损伤环一起调整":"头顶图标一起调整",12,Main.MUTED),-1,32,0);
+        control(box,"大小",Math.round((a.size[g]-.5f)*100),n->a.size[g]=.5f+.01f*n);
+        control(box,"上下",Math.round(a.height[g]/2+50),n->a.height[g]=2*n-100);
         control(box,"不透明度",Math.round(a.alpha[k]*100),n->a.alpha[k]=n/100f);
         if(k>=Battle.ELEMENT&&k<Battle.DRAGON)control(box,"损伤",Math.round(a.loss*100),n->a.loss=n/100f);
-        if(k==Battle.SP&&a.has(Battle.CHARGE)&&a.charges==a.chargeLimit)
+        if(k==Battle.SP&&a.has(Battle.READY))
+            m.add(box,m.txt("技能就绪时技力已满，取消就绪可调进度",12,Main.MUTED),-1,38,0);
+        else if(k==Battle.SP&&a.has(Battle.CHARGE)&&a.charges==a.chargeLimit)
             m.add(box,m.txt("已满充能，降低充能次数可调技力进度",12,Main.MUTED),-1,38,0);
-        else if(k==Battle.HP||k==Battle.SP)control(box,"进度",Math.round((k==Battle.HP?a.hp:a.sp)*100),n->{if(k==Battle.HP)a.hp=n/100f;else a.sp=n/100f;});
-        if(m.photo==null&&(a.has(Battle.SP)||a.has(Battle.CHARGE)||a.has(Battle.AMMO))){
-            Switch motion=new Switch(m);motion.setText("循环变化技力、充能和弹药");motion.setChecked(a.dynamic);
+        else if(k==Battle.HP||k==Battle.SP)control(box,k==Battle.SP&&a.has(Battle.STOP)?"剩余时间":"进度",Math.round((k==Battle.HP?a.hp:a.sp)*100),n->{if(k==Battle.HP)a.hp=n/100f;else{a.sp=n/100f;a.clock=0;}});
+        if(m.photo==null&&((a.has(Battle.SP)&&!a.has(Battle.READY))||a.has(Battle.CHARGE)||a.has(Battle.AMMO))){
+            Switch motion=new Switch(m);motion.setText("循环演示技能状态");motion.setChecked(a.dynamic);
             motion.setOnCheckedChangeListener((v,b)->{synchronized(battle){a.dynamic=b;a.clock=0;}});m.add(box,motion,-1,46,0);
         }
         d.setOnDismissListener(ignored->render());d.getWindow().setDimAmount(.04f);d.show();
