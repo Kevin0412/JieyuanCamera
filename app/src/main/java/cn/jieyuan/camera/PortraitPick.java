@@ -21,8 +21,12 @@ final class PortraitPick {
         Main m=hud.m;
         Battle.Actor a=m.battle.actors[i];
         Charm c=m.engine.charm;
-        Charm.Anchor p=c.faces[i];
+        Charm.Anchor p=m.engine.project(c.faces[i]);
         if(!a.fixed()&&p==null)return null;
+        if(m.photo!=null){
+            float u=a.fixed()?a.px:p.x,v=a.fixed()?a.py:p.y;
+            if(u<0||v<0||u>1||v>1)return null;
+        }
         float x=area.left+area.width()*(a.fixed()?a.px:c.displayX(p));
         float y=area.top+area.height()*(a.fixed()?a.py:c.displayY(p));
         float r=(a.fixed()?a.pw:p.width)*shortSide()/2;
@@ -82,8 +86,8 @@ final class PortraitPick {
         case MotionEvent.ACTION_DOWN:
             cancel();startX=x;startY=y;began=e.getEventTime();moved=false;
             Battle.Actor a=m.battle.actors[k];
-            if(a.fixed()){
-                RectF b=box(k);
+            RectF b=box(k);
+            if(a.fixed()&&b!=null){
                 resizing=Math.hypot(x-handleX(b),y-handleY(b))<Math.min(hud.d(14),b.width()*.45f);
                 if(resizing||nearest(x,y)==k){
                     drag=k;originalX=a.px;originalY=a.py;originalWidth=a.pw;
@@ -110,8 +114,8 @@ final class PortraitPick {
             int hit=nearest(x,y);
             if(!manual&&hit>=0){select(hit);return true;}
             if(hit>=0&&manual)k=hit;
-            else if(box(k)!=null){
-                k=0;while(k<Battle.COUNT&&(box(k)!=null||m.battle.actors[k].mask!=0))k++;
+            else if(box(k)!=null||m.battle.actors[k].fixed()){
+                k=0;while(k<Battle.COUNT&&(box(k)!=null||m.battle.actors[k].fixed()||m.battle.actors[k].mask!=0))k++;
                 if(k==Battle.COUNT){m.notice("人像已满，请先释放一个标记");return true;}
             }
             float u=(x-area.left)/area.width(),v=(y-area.top)/area.height();
@@ -139,7 +143,12 @@ final class PortraitPick {
             Bitmap src=engine.album?engine.small:c.tapImage;
             int angle=engine.rotation;
             boolean mirror=!engine.album&&engine.front;
-            Bitmap snapshot=src==null?null:src.copy(Bitmap.Config.ARGB_8888,false);
+            Bitmap snapshot;
+            if(engine.album&&src!=null){
+                Rect r=CropEditor.pixels(engine.applied,src);
+                snapshot=Bitmap.createBitmap(r.width(),r.height(),Bitmap.Config.ARGB_8888);
+                new Canvas(snapshot).drawBitmap(src,-r.left,-r.top,null);
+            }else snapshot=src==null?null:src.copy(Bitmap.Config.ARGB_8888,false);
             try{
                 c.cpu.execute(()->{
                     float[] result=null;

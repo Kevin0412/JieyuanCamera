@@ -238,7 +238,8 @@ final class Charm {
             float x=!engine.album&&engine.front?1-actor.px:actor.px;
             face=new Anchor(x,actor.py,actor.pw);
         }
-        if(face!=null)draw(g,face,actor,i);
+        else face=engine.project(face);
+        if(face!=null&&(!engine.album||face.x>=0&&face.x<=1&&face.y>=0&&face.y<=1))draw(g,face,actor,i);
     }
     void draw(Gpu g,Anchor a,Battle.Actor actor,int i){
         try{
@@ -292,8 +293,9 @@ final class Charm {
             engine.ui.runOnUiThread(()->{engine.ui.hud.setCharm(false);engine.ui.notice("人像特效不可用，已关闭");});
         }finally{glDisable(GL_BLEND);glViewport(0,0,g.width,g.height);}
     }
-    int outW,outH;
-    void encoder(Gpu g,int w,int h){
+    int outW,outH,outX,outY;
+    void encoder(Gpu g,int w,int h,int x,int y){
+        outX=x;outY=y;
         outW=w;outH=h;
         try{
             Battle state=engine.ui.battle;
@@ -315,7 +317,7 @@ final class Charm {
             int side=Math.round(unit*640);
             if(outW>0){
                 side=Math.round(unit*640*outW/(g.rotation%180==0?g.width:g.height));
-                glViewport(Math.round(u*outW-side*.5f),Math.round((1-v)*outH-side*.5f),side,side);
+                glViewport(outX+Math.round(u*outW-side*.5f),outY+Math.round((1-v)*outH-side*.5f),side,side);
             }else glViewport(Math.round(x*g.width-side*.5f),Math.round(y*g.height-side*.5f),side,side);
             glEnable(GL_BLEND);glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);g.draw();g.verify();
     }

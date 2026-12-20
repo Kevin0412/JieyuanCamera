@@ -134,6 +134,8 @@ final class GardenHud extends View {
         float w=getWidth(),h=getHeight(),vh=Math.max(1,h-space),a=Math.min(w,vh*aspect),b=a/aspect;
         frame.set((w-a)/2,(vh-b)/2,(w+a)/2,(vh+b)/2);
         if(m.photo==null){
+            if(!m.compare.isPressed())Composition.inset(frame,m.art.frameStyle);
+            a=frame.width();b=frame.height();
             if(grid){
                 p.setStrokeWidth(1);p.setColor(0x99ffffff);
                 for(int i=1;i<=2;i++){

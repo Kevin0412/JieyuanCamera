@@ -62,7 +62,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         notice(selfieMirror?"自拍镜像已开 · 与预览一致":"自拍镜像已关 · 保存真实方向");
     }
     final ArrayDeque<String> history=new ArrayDeque<>();
-    String state(){return art.pack()+"|"+java.util.Arrays.toString(tune)+"|"+getPreferences(0).getInt("amount",1000)+"|"+battle.pack();}
+    String state(){return art.pack()+"|"+java.util.Arrays.toString(tune)+"|"+getPreferences(0).getInt("amount",1000)+"|"+battle.pack()+"|"+CropEditor.encode(crop);}
     void mark(){
         if(photo==null)return;
         String state=state();if(!state.equals(history.peek()))history.push(state);
@@ -74,6 +74,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         while(now.equals(from.peek()))from.pop();
         if(from.isEmpty()){historyState();return;}
         to.push(now);String[] bits=from.pop().split("[|]");
+        crop=bits.length>4?CropEditor.decode(bits[4]):CropEditor.full();
         art.restore(bits[0]);
         if(bits.length>3){
             hud.pick.cancel();battle.restore(bits[3]);
@@ -192,6 +193,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
     SeekBar slider;
     Shutter button;
     Uri photo;
+    volatile RectF crop=CropEditor.full();
     boolean front,video,recording,busy,active;
     int sw,sh;
     long started;
@@ -242,7 +244,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         selfieMirror=pref.getBoolean("selfieMirror",true);backdrop=new Backdrop(this);
         skin=pref.getBoolean("skin",true);animations=pref.getBoolean("anim",true);coins=new Coins(this);
         for(int i=0;i<5;i++)tune[i]=pref.getFloat("color"+i,0);
-        if(saved!=null){parameter=saved.getInt("param");delay=saved.getInt("delay");photo=saved.getParcelable("photo");front=saved.getBoolean("front");video=saved.getBoolean("video");}
+        if(saved!=null){if(saved.containsKey("crop"))crop=saved.getParcelable("crop");parameter=saved.getInt("param");delay=saved.getInt("delay");photo=saved.getParcelable("photo");front=saved.getBoolean("front");video=saved.getBoolean("video");}
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().setStatusBarColor(INK);getWindow().setNavigationBarColor(INK);
         LinearLayout root=row();root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(INK);
@@ -303,10 +305,11 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         FrameLayout.LayoutParams el=new FrameLayout.LayoutParams(-1,dp(42),Gravity.TOP);
         el.setMargins(dp(9),dp(5),dp(9),0);holder.addView(edits,el);
         tools=row();
-        for(String name:new String[]{"调色","特效","贴纸","相框","组合"}){
+        for(String name:new String[]{"调色","特效","裁切","贴纸","相框","组合"}){
             TextView tool=txt(name,14,JADE);tool.setOnClickListener(v->{
                 if(busy)return;
                 if(name.equals("调色"))choose();else if(name.equals("特效"))effects.show();else{effects.hide();if(name.equals("贴纸"))art.select();
+                if(name.equals("裁切"))CropEditor.open(this);
                 if(name.equals("相框"))art.frame();
                 if(name.equals("组合"))art.presets();
                 }
@@ -396,7 +399,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         light.setVisibility(edit?View.GONE:View.VISIBLE);grid.setVisibility(light.getVisibility());timerButton.setVisibility(light.getVisibility());
         for(int i=0;i<tools.getChildCount();i++){
             TextView tool=(TextView)tools.getChildAt(i);tool.setTextSize(wide?11:13);
-            tool.setTextColor(i==0&&tuning||i==1&&hud.charm?JADE:PAPER);
+            tool.setTextColor(i==0&&tuning||i==1&&hud.charm||i==2&&!crop.equals(CropEditor.full())?JADE:PAPER);
         }
         int vis=tuning?View.VISIBLE:View.GONE;
         bar.setVisibility(vis);toneTabs.setVisibility(vis);
@@ -464,7 +467,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
     void leavePhoto(){
         effects.hide();stop();battle.clear();
         if(cameraEffects!=null)battle.restore(cameraEffects);
-        hud.charm=battle.any();tuning=false;hud.roll=0;photo=null;
+        hud.charm=battle.any();tuning=false;hud.roll=0;photo=null;crop=CropEditor.full();
         art.restore(cameraArt);history.clear();redo.clear();update();restart();
     }
     public void onBackPressed(){if(hud.roll!=0){hud.roll=0;hud.invalidate();return;}if(art.active!=null){art.deselect();return;}if(effects.shown()){effects.hide();return;}if(tuning){choose();return;}if(hud.countdown>0){cancelTimer();return;}if(busy)return;if(recording)trigger();else if(photo!=null)leavePhoto();else super.onBackPressed();}
@@ -474,7 +477,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         if(req==5&&result==RESULT_OK&&data!=null&&data.getData()!=null)art.importSticker(data.getData());
         if(req==3&&result==RESULT_OK&&data!=null&&data.getData()!=null){
             if(photo==null){cameraArt=art.pack();cameraEffects=battle.pack();}
-            redo.clear();effects.hide();tuning=false;hud.roll=0;hud.charm=false;art.restore("[0]");battle.clear();history.clear();photo=data.getData();update();restart();
+            redo.clear();crop=CropEditor.full();effects.hide();tuning=false;hud.roll=0;hud.charm=false;art.restore("[0]");battle.clear();history.clear();photo=data.getData();update();restart();
         }
     }
     float intensity(){return getPreferences(0).getInt("amount",1000)/1000f;}
@@ -512,5 +515,5 @@ public class Main extends Activity implements SurfaceHolder.Callback {
     public void surfaceDestroyed(SurfaceHolder h){stop();sw=0;}
     protected void onResume(){super.onResume();active=true;start();}
     protected void onPause(){hud.removeCallbacks(tick);hud.countdown=0;persist();active=false;stop();super.onPause();}
-    protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putStringArrayList("history",new java.util.ArrayList<>(history));b.putStringArrayList("redo",new java.util.ArrayList<>(redo));b.putString("cameraArt",cameraArt);b.putString("cameraEffects",cameraEffects);b.putString("battle",battle.pack());b.putBoolean("charm",hud.charm);b.putInt("param",parameter);b.putInt("delay",delay);b.putString("composition",art.pack());b.putParcelable("photo",photo);b.putBoolean("front",front);b.putBoolean("video",video);}
+    protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putStringArrayList("history",new java.util.ArrayList<>(history));b.putStringArrayList("redo",new java.util.ArrayList<>(redo));b.putString("cameraArt",cameraArt);b.putString("cameraEffects",cameraEffects);b.putString("battle",battle.pack());b.putBoolean("charm",hud.charm);b.putInt("param",parameter);b.putInt("delay",delay);b.putString("composition",art.pack());b.putParcelable("photo",photo);b.putParcelable("crop",crop);b.putBoolean("front",front);b.putBoolean("video",video);}
 }

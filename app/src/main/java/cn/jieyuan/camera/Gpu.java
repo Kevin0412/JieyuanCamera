@@ -104,14 +104,15 @@ final class Gpu {
         glBindFramebuffer(GL_FRAMEBUFFER,0);glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D,source);glGenerateMipmap(GL_TEXTURE_2D);verify();
     }
-    void album(Bitmap b){
-        rotation=0;mirror=false;size(b.getWidth(),b.getHeight(),false);
+    void album(Bitmap b,RectF region){
+        Rect rect=CropEditor.pixels(region,b);
+        rotation=0;mirror=false;size(rect.width(),rect.height(),false);
         glBindTexture(GL_TEXTURE_2D,source);
         ByteBuffer block=ByteBuffer.allocateDirect(width*4*64).order(ByteOrder.nativeOrder());
         int[] pixels=new int[width*64];
         for(int y=0;y<height;y+=64){
             int rows=Math.min(64,height-y);
-            b.getPixels(pixels,0,width,0,y,width,rows);
+            b.getPixels(pixels,0,width,rect.left,rect.top+y,width,rows);
             block.clear();
             for(int i=0;i<rows*width;i++){
                 int p=pixels[i];block.putInt((p&0xff00ff00)|((p>>>16)&255)|((p&255)<<16));
@@ -135,15 +136,17 @@ final class Gpu {
         h-=inset;
         float aspect=rotation%180==0?(float)width/height:(float)height/width;
         int sw=Math.min(w,Math.round(h*aspect)),sh=Math.min(h,Math.round(w/aspect));
-        glViewport((w-sw)/2,inset+(h-sh)/2,sw,sh);glUseProgram(show);
+        int frame=original?0:ui.art.frameStyle;
+        int dx=Composition.margin(sw,frame),dy=Composition.margin(sh,frame);
+        glViewport((w-sw)/2+dx,inset+(h-sh)/2+dy,sw-2*dx,sh-2*dy);glUseProgram(show);
         glUniform1i(loc(show,"rotation"),rotation);
         glUniform1i(loc(show,"mirror"),mirror?1:0);
         glBindTexture(GL_TEXTURE_2D,original?source:result);draw();
         if(output==movie){
             if(overlay!=null){
-                overlay.encoder(this,sw,sh);
-                glViewport((w-sw)/2,(h-sh)/2,sw,sh);glUseProgram(show);
+                overlay.encoder(this,sw-2*dx,sh-2*dy,dx,dy);
             }
+            glViewport((w-sw)/2,(h-sh)/2,sw,sh);glUseProgram(show);
             drawStickers(w,h);
             EGLExt.eglPresentationTimeANDROID(display,output,stamp);
         }

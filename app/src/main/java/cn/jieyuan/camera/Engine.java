@@ -265,8 +265,27 @@ final class Engine {
         g.grade(amount);
         if(charm.on)charm.blend(g,charm.faces,ui.battle);
     }
-    void refresh(){if(refreshQueued.compareAndSet(false,true))post(()->{refreshQueued.set(false);if(album&&gotFrame){gradeAlbum();display();}});}
-    Bitmap small;
+    void refresh(){if(refreshQueued.compareAndSet(false,true))post(()->{refreshQueued.set(false);if(album&&gotFrame){if(!applied.equals(ui.crop))uploadAlbum(small);gradeAlbum();display();}});}
+    volatile Bitmap small;
+    volatile RectF applied=CropEditor.full();
+    void uploadAlbum(Bitmap image){
+        applied=ui.crop;
+        g.album(image,applied);
+        if(image==small){
+            float ratio=(float)g.width/g.height;
+            ui.runOnUiThread(()->{if(!closed){ui.art.aspect=ratio;ui.art.invalidate();ui.hud.invalidate();}});
+        }
+    }
+    Charm.Anchor project(Charm.Anchor face){
+        if(!album||face==null||small==null)return face;
+        RectF r=applied;
+        float aspect=(float)small.getWidth()/small.getHeight();
+        float width=face.width*Math.min(1,aspect)/CropEditor.factor(r,aspect);
+        Charm.Anchor result=new Charm.Anchor((face.x-r.left)/r.width(),(face.y-r.top)/r.height(),
+            width,face.roll,face.yaw,face.eyeX,face.eyeY);
+        result.poseTime=face.poseTime;result.below=face.below;result.across=face.across;
+        return result;
+    }
     Uri imported;
     Bitmap decode(Uri uri,boolean preview)throws IOException{
         Bitmap b=ImageDecoder.decodeBitmap(ImageDecoder.createSource(storage,uri),(decoder,info,source)->{
@@ -283,20 +302,19 @@ final class Engine {
     }
     void load(Uri uri)throws Exception{
         small=decode(uri,true);imported=uri;
-        releaseCamera();album=true;rotation=0;charm.on=ui.hud.charm;g.album(small);charm.analyzeAlbum(small);gotFrame=true;
-        float ratio=(float)g.width/g.height;
-        ui.runOnUiThread(()->{if(!closed){ui.art.aspect=ratio;ui.art.invalidate();}});
+        releaseCamera();album=true;rotation=0;charm.on=ui.hud.charm;uploadAlbum(small);charm.analyzeAlbum(small);gotFrame=true;
+
         gradeAlbum();display();
     }
     void export(Composition.RunnableOverlay layers)throws Exception{
         if(!album||!gotFrame){ui.ready();return;}
         try{
             Bitmap full=decode(imported,false);
-            g.album(full);full.recycle();
+            uploadAlbum(full);full.recycle();
             gradeAlbum();
-            Bitmap output=g.pixels();layers.draw(output,false);save(output,0,false,null);
+            Bitmap output=layers.finish(g.pixels(),false);save(output,0,false,null);
         }finally{
-            if(!closed){g.album(small);gradeAlbum();display();}
+            if(!closed){uploadAlbum(small);gradeAlbum();display();}
         }
     }
     void saveFrame(){
@@ -374,7 +392,7 @@ final class Engine {
                 Bitmap image=Bitmap.createBitmap(b,0,0,b.getWidth(),b.getHeight(),m,false);
                 if(layers!=null){
                     if(!image.isMutable())image=image.copy(Bitmap.Config.ARGB_8888,true);
-                    layers.draw(image,reverse);
+                    image=layers.finish(image,reverse);
                 }
                 u=create(false);
                 try(OutputStream out=storage.openOutputStream(u)){

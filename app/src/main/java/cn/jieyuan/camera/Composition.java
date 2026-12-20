@@ -12,7 +12,9 @@ import java.util.*;
 
 final class Composition extends View {
     final Main m;
-    int frameStyle;
+    volatile int frameStyle;
+    int lastFrame;
+    final RectF outer=new RectF();
     float aspect=1;
     final ArrayList<Item> items=new ArrayList<>();
     final android.util.LruCache<String,Bitmap> loaded=new android.util.LruCache<String,Bitmap>(24*1024*1024){
@@ -39,7 +41,7 @@ final class Composition extends View {
         if(m.photo==null)aspect=m.hud.aspect;
         float w=Math.min(getWidth(),getHeight()*aspect),h=w/aspect;
         float l=(getWidth()-w)/2,t=(getHeight()-h)/2;
-        area.set(l,t,l+w,t+h);
+        outer.set(l,t,l+w,t+h);area.set(outer);inset(area,frameStyle);
     }
     Bitmap bitmap(String name){
         Bitmap b=loaded.get(name);if(b!=null)return b;
@@ -96,6 +98,9 @@ final class Composition extends View {
     void clearStickers(){if(!items.isEmpty()){m.mark();items.clear();active=null;commit();}}
     void deselect(){active=null;invalidate();m.selection();}
     void commit(){
+        if(m.engine!=null&&m.photo!=null&&(lastFrame!=frameStyle||!m.crop.equals(m.engine.applied)))m.engine.refresh();
+        lastFrame=frameStyle;
+        m.hud.invalidate();
         live=items.isEmpty()&&frameStyle==0?null:snapshot();
         invalidate();m.selection();
     }
@@ -130,15 +135,24 @@ final class Composition extends View {
                     ImageView icon=new ImageView(m);
                     if(icons!=null)icon.setImageBitmap(bitmap(icons[i]));
                     else{
-                        Bitmap miniature=Bitmap.createBitmap(210,154,Bitmap.Config.ARGB_8888);
+                        Bitmap src=m.photo!=null&&m.engine!=null?m.engine.small:null;
+                        Rect crop=src==null?null:CropEditor.pixels(m.crop,src);
+                        float ratio=crop==null?1.36f:(float)crop.width()/crop.height();
+                        int w=Math.max(1,Math.min(240,Math.round(198*ratio)));
+                        int h=Math.max(1,Math.min(198,Math.round(240/ratio)));
+                        Bitmap miniature=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
                         Canvas c=new Canvas(miniature);
-                        c.drawColor(0xff798998);
-                        GardenPanel panel=new GardenPanel(bitmap("bg_zone_4"));panel.setBounds(0,0,210,154);panel.draw(c);
-                        paint(c,new RectF(0,0,210,154),i,frameArt(i),Collections.emptyList(),null);
+                        RectF box=new RectF(0,0,w,h),inner=new RectF(box);inset(inner,i);
+                        if(src!=null)c.drawBitmap(src,crop,inner,new Paint(Paint.FILTER_BITMAP_FLAG));
+                        else {
+                            GardenPanel panel=new GardenPanel(bitmap("bg_zone_4"));
+                            panel.setBounds(0,0,w,h);panel.draw(c);
+                        }
+                        paint(c,box,i,frameArt(i),Collections.emptyList(),null);
                         icon.setImageBitmap(miniature);
                     }
                     icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                    m.add(cell,icon,-1,58,0);
+                    m.add(cell,icon,-1,84,0);
                 }
                 TextView label=m.txt(options[i],i<6?14:12,mark?Main.JADE:i>=7?Main.PINK:Main.PAPER);
                 m.add(cell,label,-1,31,0);
@@ -196,33 +210,44 @@ final class Composition extends View {
         if(frame==0)return null;
         return new Bitmap[]{bitmap(frame==3?Coins.STANDARD:frame==1?"bg_zone_3":frame==2?"bg_zone_1":"bg_zone_4")};
     }
+    // The image occupies a centered rectangle. Only the surrounding mat receives decoration.
+    static float pad(int frame){return frame==0?0:frame==3||frame==5?.082f:frame==4?.06f:.036f;}
+    static int margin(int outer,int frame){return Math.round(outer*pad(frame)/(1+2*pad(frame)));}
+    static void inset(RectF r,int frame){
+        r.inset(margin(Math.round(r.width()),frame),margin(Math.round(r.height()),frame));
+    }
     static void paint(Canvas c,RectF box,int frame,Bitmap[] art,List<Item> layers,Item selection){
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
         c.save();c.clipRect(box);c.translate(box.left,box.top);
-        float w=box.width(),h=box.height(),u=Math.min(w,h),edge=u*.014f;
-        if(frame==5||frame==3){
-            p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(edge*2);p.setColor(Main.INK);c.drawRect(0,0,w,h,p);
-            p.setStyle(Paint.Style.FILL);
-            if(frame==5)c.drawRect(0,h-u*.097f,w,h,p);
-            float side=u*(frame==3?.135f:.105f);
-            for(int i=0;i<art.length;i++){
-                float x=w/2+side*(i-(art.length-1)*.5f),y=h-u*(frame==3?.074f:.048f);
-                float d=side/2;
-                c.drawBitmap(art[i],null,new RectF(x-d,y-d,x+d,y+d),p);
+        float w=box.width(),h=box.height(),u=Math.min(w,h);
+        RectF photo=new RectF(0,0,w,h);inset(photo,frame);
+        if(frame!=0){
+            c.save();c.clipOutRect(photo);
+            c.drawColor(Main.INK);
+            if(frame==3||frame==5){
+                float side=Math.min(photo.top*.91f,w/(art.length+1));
+                for(int i=0;i<art.length;i++){
+                    float x=w/2+side*(i-(art.length-1)*.5f),y=h-photo.top/2;
+                    float d=side/2;
+                    c.drawBitmap(art[i],null,new RectF(x-d,y-d,x+d,y+d),p);
+                }
+            }else{
+                Bitmap landscape=art[0];
+                float scale=Math.max(w/landscape.getWidth(),h/landscape.getHeight());
+                float x=(w-scale*landscape.getWidth())/2;
+                c.drawBitmap(landscape,null,new RectF(x,0,w-x,scale*landscape.getHeight()),p);
+                if(frame==4){
+                    p.setColor(0x95102125);c.drawRect(0,0,w,h,p);
+                    p.setColor(0xc7f6faf9);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(Math.max(1,u*.003f));
+                    c.drawCircle(w/2,h/2,u*.493f,p);
+                }
             }
-        }else if(frame>0){
-            Bitmap landscape=art[0];
-            Path border=new Path();border.setFillType(Path.FillType.EVEN_ODD);
-            border.addRect(0,0,w,h,Path.Direction.CW);
-            if(frame==4)border.addCircle(w/2,h/2,u*.465f,Path.Direction.CW);
-            else border.addRect(edge*2,edge*4,w-edge*2,h-edge*4,Path.Direction.CW);
-            c.save();c.clipPath(border);
-            c.drawColor(frame==1?0xff1a4942:frame==2?0xffffdef1:Main.INK);
-            float scale=Math.max(w/landscape.getWidth(),h/landscape.getHeight());
-            float x=(w-scale*landscape.getWidth())/2;
-            c.drawBitmap(landscape,null,new RectF(x,0,w-x,scale*landscape.getHeight()),p);
+            p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(Math.max(1,u*.003f));
+            p.setColor(0x90f6faf9);c.drawRect(photo,p);
             c.restore();
         }
+        c.clipRect(photo);c.translate(photo.left,photo.top);
+        w=photo.width();h=photo.height();u=Math.min(w,h);
         for(Item i:layers){
             c.save();c.translate(i.x*w,i.y*h);c.rotate(i.rotation);
             float d=i.size*u/2,half=d*i.image.getHeight()/i.image.getWidth();
@@ -241,6 +266,16 @@ final class Composition extends View {
         }
         int frame=frameStyle;Bitmap[] decor=frameArt(frame);
         return new RunnableOverlay(){
+            public Bitmap finish(Bitmap source,boolean reverse){
+                Bitmap output=source;
+                if(frame!=0){
+                    int dx=Math.round(source.getWidth()*pad(frame)),dy=Math.round(source.getHeight()*pad(frame));
+                    output=Bitmap.createBitmap(source.getWidth()+2*dx,source.getHeight()+2*dy,Bitmap.Config.ARGB_8888);
+                    new Canvas(output).drawBitmap(source,dx,dy,null);
+                    source.recycle();
+                }
+                draw(output,reverse);return output;
+            }
             public void draw(Bitmap b,boolean reverse){
                 if(reverse)for(Item i:copy){i.x=1-i.x;i.rotation=-i.rotation;}
                 try{paint(new Canvas(b),new RectF(0,0,b.getWidth(),b.getHeight()),frame,decor,copy,null);}
@@ -248,7 +283,7 @@ final class Composition extends View {
             }
         };
     }
-    interface RunnableOverlay {void draw(Bitmap b,boolean reverse);}
+    interface RunnableOverlay {Bitmap finish(Bitmap source,boolean reverse);void draw(Bitmap b,boolean reverse);}
     float cx(Item i){return area.left+area.width()*i.x;}
     float cy(Item i){return area.top+area.height()*i.y;}
     float unit(){return Math.min(area.width(),area.height());}
@@ -286,7 +321,7 @@ final class Composition extends View {
     boolean wants(float x,float y){fit();return grip(x,y)!=0||hit(x,y)!=null;}
     protected void onDraw(Canvas c){
         fit();if(m.compare.isPressed()||unit()<1)return;
-        paint(c,area,frameStyle,frameArt(frameStyle),items,null);
+        paint(c,outer,frameStyle,frameArt(frameStyle),items,null);
         if(active==null)return;
         c.save();c.translate(cx(active),cy(active));c.rotate(active.rotation);
         RectF r=rect(active);Paint p=outline;p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(m.dp(1));p.setColor(Main.JADE);
