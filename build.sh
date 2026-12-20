@@ -15,7 +15,7 @@ cd app/src/main
 "$T/aapt2" compile --no-crunch --dir res -o ../../../"$D"/res.zip
 cd ../../..
 sed 's/<manifest /<manifest package="cn.jieyuan.camera.release" /' app/src/main/AndroidManifest.xml > "$D/AndroidManifest.xml"
-"$T/aapt2" link -I "$A" --manifest "$D/AndroidManifest.xml" -o "$D/app.apk" --min-sdk-version 29 --target-sdk-version 35 --version-code 6 --version-name 1.4.1 -A shader "$D/res.zip"
+"$T/aapt2" link -I "$A" --manifest "$D/AndroidManifest.xml" -o "$D/app.apk" --min-sdk-version 29 --target-sdk-version 35 --version-code 7 --version-name 1.4.2 -A shader "$D/res.zip"
 javac -classpath "$D/*" -source 8 -target 8 -bootclasspath "$A:$T/core-lambda-stubs.jar" -encoding UTF-8 -d "$D/classes" app/src/main/java/cn/jieyuan/camera/*.java
 "$T/d8" --lib "$A" --min-api 29 --output "$D/dex" "$D"/*.jar $(find "$D/classes" -name '*.class')
 (cd "$D/dex"; zip -q ../app.apk classes*.dex; cd ..; zip -qr app.apk lib)
