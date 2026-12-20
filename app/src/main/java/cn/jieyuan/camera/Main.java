@@ -7,6 +7,8 @@ import android.content.*;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.*;
+import android.content.res.Configuration;
+import android.hardware.display.DisplayManager;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
@@ -183,7 +185,9 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         if(delay==0)icon(timerButton,"timer",21,PAPER);
         else{timerButton.setCompoundDrawables(null,null,null,null);timerButton.setPadding(0,0,0,0);timerButton.setTextColor(JADE);timerButton.setText(delay+"s");}
     }
-    LinearLayout header,deck,tools;
+    LinearLayout header,deck,tools,root,top,shortcuts,rail;
+    boolean compact;
+    volatile int displayDegrees;
     final Runnable tick=new Runnable(){
         public void run(){
             if(!active)return;
@@ -252,25 +256,17 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         if(saved!=null){if(saved.containsKey("crop"))crop=saved.getParcelable("crop");parameter=saved.getInt("param");delay=saved.getInt("delay");photo=saved.getParcelable("photo");front=saved.getBoolean("front");video=saved.getBoolean("video");}
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().setStatusBarColor(INK);getWindow().setNavigationBarColor(INK);
-        LinearLayout root=row();root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(INK);
-        root.setOnApplyWindowInsetsListener((v,i)->{if(Build.VERSION.SDK_INT>=35)v.setPadding(0,i.getSystemWindowInsetTop(),0,i.getSystemWindowInsetBottom());return i;});
-        wide=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout controls=root;
-        if(wide){
-            root.setOrientation(LinearLayout.HORIZONTAL);
-            controls=row();controls.setOrientation(LinearLayout.VERTICAL);
-        }
-        header=column();header.setPadding(dp(wide?4:10),0,dp(wide?4:10),0);
-        LinearLayout top=row();add(header,top,-1,48,0);
+        root=row();root.setBackgroundColor(INK);
+        root.setOnApplyWindowInsetsListener((v,i)->{if(Build.VERSION.SDK_INT>=35)v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;});
+        header=column();top=row();add(header,top,-1,48,0);
         logo=new ImageView(this);
         logo.setBackground(rounded(0xff336469,20));logo.setClipToOutline(true);logo.setOnClickListener(v->settings());logo.setContentDescription("设置");
         add(top,logo,32,32,0);
         portraitTitle=txt("界 园",18,PAPER);portraitTitle.setTypeface(black);portraitTitle.setTextScaleX(1.18f);
         portraitTitle.setOnClickListener(v->settings());add(top,portraitTitle,63,46,0);add(top,new View(this),0,1,1);
         label=txt("镜头启动中",10,MUTED);
-        LinearLayout shortcuts=top;
-        if(wide){shortcuts=row();add(header,shortcuts,-1,46,0);}
-        int space=wide?48:Math.min(48,(getResources().getConfiguration().screenWidthDp-116)/5);
+        shortcuts=row();
+        int space=48;
         light=action(shortcuts,"补光","flashoff",21,space,()->{if(front){if(!recording)mirrorToggle();}else if(hud.flash){hud.torch=!hud.torch;hud.apply();topState();}else notice("当前镜头无补光灯");});
         timerButton=action(shortcuts,"定时","timer",21,space,()->{cancelTimer();delay=delay==0?3:delay==3?10:0;topState();});
         grid=action(shortcuts,"网格","grid",20,space,()->{hud.grid=!hud.grid;pref.edit().putBoolean("grid",hud.grid).apply();hud.invalidate();topState();});
@@ -285,23 +281,18 @@ public class Main extends Activity implements SurfaceHolder.Callback {
             }return true;
         });
         options=action(top,"设置","settings",22,space,this::settings);
-        add(controls,header,-1,wide?94:48,0);
         view=new SurfaceView(this);view.getHolder().addCallback(this);
         holder=new FrameLayout(this);hud=new GardenHud(this);art=new Composition(this);
         logo.setImageBitmap(Bitmap.createBitmap(art.bitmap("yi"),88,51,290,290));
         painting=new BattlePaint(this);effects=new BattlePanel(this);
-        holder.addView(view);holder.addView(art);holder.addView(hud);add(root,holder,wide?0:-1,wide?-1:0,1);
+        holder.addView(view);holder.addView(art);holder.addView(hud);add(root,holder,-1,0,1);
         if(saved!=null){
             if(saved.containsKey("battle"))battle.restore(saved.getString("battle"));hud.charm=battle.any();
             art.restore(saved.getString("composition","[0]"));cameraArt=saved.getString("cameraArt","[0]");cameraEffects=saved.getString("cameraEffects");
             if(saved.containsKey("redo"))redo.addAll(saved.getStringArrayList("redo"));
             java.util.ArrayList<String> edits=saved.getStringArrayList("history");if(edits!=null)history.addAll(edits);
         }
-        if(wide){
-            add(root,controls,238,-1,0);
-            add(controls,new View(this),-1,0,1);
-        }
-        deck=row();deck.setOrientation(LinearLayout.VERTICAL);add(controls,deck,-1,-2,0);controls=deck;
+        deck=column();
         edits=row();edits.setBackground(rounded(0xee182129,20));
         for(String label:new String[]{"翻转","复制","置底","置顶","删除","完成"}){
             TextView t=txt(label,12,label.equals("删除")?PINK:label.equals("完成")?JADE:PAPER);
@@ -321,12 +312,12 @@ public class Main extends Activity implements SurfaceHolder.Callback {
             });
             add(tools,tool,0,44,1);
         }
-        add(controls,tools,-1,44,0);
+        add(deck,tools,-1,44,0);
         toneTabs=row();
         for(int i=0;i<6;i++){
-            int j=i;TextView t=txt(names[i],wide?11:13,PAPER);t.setOnClickListener(v->setParameter(j));add(toneTabs,t,0,35,1);
+            int j=i;TextView t=txt(names[i],13,PAPER);t.setOnClickListener(v->setParameter(j));add(toneTabs,t,0,35,1);
         }
-        add(controls,toneTabs,-1,40,0);
+        add(deck,toneTabs,-1,40,0);
         bar=row();bar.setPadding(dp(15),0,dp(15),0);
         picker=txt("滤镜",14,PAPER);picker.setOnClickListener(v->choose());add(bar,picker,59,44,0);
         slider=new SeekBar(this);slider.setContentDescription("滤镜强度");slider.setMax(1000);
@@ -343,8 +334,8 @@ public class Main extends Activity implements SurfaceHolder.Callback {
                 if(engine!=null){engine.amount=intensity();engine.refresh();}
             }
         });
-        add(bar,slider,0,48,1);add(bar,level,48,48,0);if(wide)bar.setPadding(dp(3),0,dp(3),0);
-        add(controls,bar,-1,48,0);
+        add(bar,slider,0,48,1);add(bar,level,48,48,0);
+        add(deck,bar,-1,48,0);
         LinearLayout modes=row();modeRow=modes;
         picture=txt("拍照",15,PINK);film=txt("录像",15,MUTED);clock=txt("",15,PINK);
         level.setTypeface(black);clock.setTypeface(black);
@@ -353,16 +344,15 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         film.setOnClickListener(v->{if(!busy&&!recording){cancelTimer();video=true;update();pulse(film);}});
         fx=txt("特效",13,PAPER);fx.setOnClickListener(v->{if(!busy)effects.show();});
         fx.setCompoundDrawables(new CameraIcon(this,"effects",18,PINK),null,null,null);fx.setCompoundDrawablePadding(dp(4));
-        add(modes,fx,wide?47:57,44,0);
+        add(modes,fx,57,44,0);
         stickers=txt("贴纸",13,PAPER);stickers.setOnClickListener(v->{if(!busy)art.select();});
-        add(modes,stickers,wide?39:45,44,0);
+        add(modes,stickers,45,44,0);
         add(modes,new View(this),0,0,1);
-        add(modes,picture,wide?39:51,42,0);add(modes,film,wide?39:51,42,0);add(modes,clock,-2,42,0);
+        add(modes,picture,51,42,0);add(modes,film,51,42,0);add(modes,clock,-2,42,0);
         add(modes,new View(this),0,0,1);
-        adjust=txt("调色",13,PAPER);adjust.setOnClickListener(v->{if(!busy)choose();});add(modes,adjust,wide?49:57,44,0);
+        adjust=txt("调色",13,PAPER);adjust.setOnClickListener(v->{if(!busy)choose();});add(modes,adjust,57,44,0);
         adjust.setCompoundDrawablePadding(dp(4));
-        modes.setPadding(dp(wide?2:9),0,dp(wide?2:9),0);
-        add(controls,modes,-1,44,0);
+        add(deck,modes,-1,44,0);
         actions=row();
         importPhoto=txt("",12,PAPER);importPhoto.setOnClickListener(v->{
             if(busy||recording)return;
@@ -373,16 +363,72 @@ public class Main extends Activity implements SurfaceHolder.Callback {
             if(recording||busy)return;cancelTimer();
             if(photo!=null){leavePhoto();return;}
             if(!allowed(Manifest.permission.CAMERA)){requestPermissions(new String[]{Manifest.permission.CAMERA},1);return;}
-            boolean target=!front;front=target;topState();hud.torch=false;
+            boolean target=!front;front=target;hud.selected=null;hud.torch=false;topState();
             Engine e=engine;if(e!=null)e.post(()->{e.front=target;e.lens=null;e.open(true);});
         });
         button=new Shutter();button.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);trigger();});button.setOnLongClickListener(v->{if(!busy&&!recording)coins.show(false);return true;});
         add(actions,new View(this),0,1,1);add(actions,importPhoto,52,55,0);
         add(actions,new View(this),0,1,1);add(actions,button,82,78,0);
         add(actions,new View(this),0,1,1);add(actions,swap,52,55,0);add(actions,new View(this),0,1,1);
-        add(controls,actions,-1,wide?79:90,0);setContentView(root);setParameter(parameter);
+        add(deck,actions,-1,90,0);
+        arrange(getResources().getConfiguration());
+        setContentView(root);setParameter(parameter);
         update();
         if(photo==null&&!allowed(Manifest.permission.CAMERA))requestPermissions(new String[]{Manifest.permission.CAMERA},1);
+    }
+    static void detach(View v){
+        if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);
+    }
+    private void width(View v,int widthDp){
+        ViewGroup.LayoutParams lp=v.getLayoutParams();lp.width=dp(widthDp);v.setLayoutParams(lp);
+    }
+    // Keep the SurfaceView, overlay stack and editor objects attached while moving the controls.
+    private void arrange(Configuration config){
+        wide=config.orientation==Configuration.ORIENTATION_LANDSCAPE;
+        compact=wide&&config.screenHeightDp<314;
+        detach(header);detach(deck);detach(shortcuts);
+        if(rail!=null){root.removeView(rail);rail=null;}
+        root.setOrientation(wide?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+        holder.setLayoutParams(new LinearLayout.LayoutParams(wide?0:-1,wide?-1:0,1));
+        int pad=dp(wide?4:10);
+        header.setPadding(pad,0,pad,0);
+        int space=wide?48:Math.max(32,Math.min(48,(config.screenWidthDp-116)/5));
+        for(int i=0;i<shortcuts.getChildCount();i++)width(shortcuts.getChildAt(i),space);
+        width(options,space);
+        if(wide&&!compact)add(header,shortcuts,-1,46,0);
+        else top.addView(shortcuts,top.indexOfChild(options),new LinearLayout.LayoutParams(-2,dp(46)));
+        if(wide){
+            rail=column();add(root,rail,260,-1,0);
+            add(rail,header,-1,compact?48:94,0);
+            add(rail,new View(this),-1,0,1);add(rail,deck,-1,-2,0);
+        }else{
+            root.addView(header,0,new LinearLayout.LayoutParams(-1,dp(48)));
+            add(root,deck,-1,-2,0);
+        }
+        width(fx,wide?53:57);width(stickers,wide?36:45);
+        width(picture,wide?40:51);width(film,wide?40:51);width(adjust,wide?52:57);
+        pad=dp(wide?2:9);modeRow.setPadding(pad,0,pad,0);
+        pad=dp(wide?3:15);bar.setPadding(pad,0,pad,0);
+        for(int i=0;i<toneTabs.getChildCount();i++)((TextView)toneTabs.getChildAt(i)).setTextSize(wide?11:13);
+        actions.getLayoutParams().height=dp(wide?79:90);
+        if(saveCopy!=null)width(saveCopy,wide?94:124);
+    }
+    private void readDisplay(){
+        displayDegrees=getWindowManager().getDefaultDisplay().getRotation()*90;
+    }
+    private final DisplayManager.DisplayListener displayListener=new DisplayManager.DisplayListener(){
+        public void onDisplayAdded(int id){}
+        public void onDisplayRemoved(int id){}
+        public void onDisplayChanged(int id){readDisplay();}
+    };
+    @Override public void onConfigurationChanged(Configuration config){
+        super.onConfigurationChanged(config);
+        readDisplay();
+        arrange(config);
+        hud.marker=0;
+        hud.pick.cancel();
+        update();
+        root.requestApplyInsets();
     }
     void pulse(View v){
         v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -400,7 +446,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         for(int i=0;i<deck.getChildCount();i++)deck.getChildAt(i).setEnabled(!busy);
         picture.setVisibility(edit||recording?View.GONE:View.VISIBLE);film.setVisibility(picture.getVisibility());
         topState();
-        portraitTitle.setText(edit?"修 图":"界 园");logo.setVisibility(skin?View.VISIBLE:View.GONE);
+        portraitTitle.setText(edit?"修 图":"界 园");logo.setVisibility(skin&&!compact?View.VISIBLE:View.GONE);portraitTitle.setVisibility(compact?View.GONE:View.VISIBLE);
         light.setVisibility(edit?View.GONE:View.VISIBLE);grid.setVisibility(light.getVisibility());timerButton.setVisibility(light.getVisibility());
         for(int i=0;i<tools.getChildCount();i++){
             TextView tool=(TextView)tools.getChildAt(i);tool.setTextSize(wide?11:13);
@@ -509,7 +555,7 @@ public class Main extends Activity implements SurfaceHolder.Callback {
     void restart(){stop();view.post(this::start);}
     public void surfaceCreated(SurfaceHolder h){}
     public void surfaceChanged(SurfaceHolder h,int f,int w,int height){
-        sw=w;sh=height;start();
+        readDisplay();sw=w;sh=height;start();
         Engine current=engine;
         if(current!=null){
             current.screenW=w;current.screenH=height;
@@ -518,7 +564,14 @@ public class Main extends Activity implements SurfaceHolder.Callback {
         }
     }
     public void surfaceDestroyed(SurfaceHolder h){stop();sw=0;}
-    protected void onResume(){super.onResume();active=true;start();}
-    protected void onPause(){hud.removeCallbacks(tick);hud.countdown=0;persist();active=false;stop();super.onPause();}
+    protected void onResume(){
+        super.onResume();readDisplay();
+        getSystemService(DisplayManager.class).registerDisplayListener(displayListener,null);
+        active=true;start();
+    }
+    protected void onPause(){
+        getSystemService(DisplayManager.class).unregisterDisplayListener(displayListener);
+        hud.removeCallbacks(tick);hud.countdown=0;hud.torch=false;persist();active=false;stop();super.onPause();
+    }
     protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putStringArrayList("history",new java.util.ArrayList<>(history));b.putStringArrayList("redo",new java.util.ArrayList<>(redo));b.putString("cameraArt",cameraArt);b.putString("cameraEffects",cameraEffects);b.putString("battle",battle.pack());b.putBoolean("charm",hud.charm);b.putInt("param",parameter);b.putInt("delay",delay);b.putString("composition",art.pack());b.putParcelable("photo",photo);b.putParcelable("crop",crop);b.putBoolean("front",front);b.putBoolean("video",video);}
 }

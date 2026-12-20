@@ -1,6 +1,7 @@
 package cn.jieyuan.camera;
 
 import android.app.Dialog;
+import android.content.res.Configuration;
 import android.graphics.*;
 import android.view.*;
 import android.widget.*;
@@ -29,6 +30,9 @@ final class CropEditor extends View {
     final RectF bounds=new RectF(),box=new RectF(),initial=new RectF(),region;
     final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     final TextView status;
+    final TextView[] choices=new TextView[7];
+    LinearLayout head;
+    TextView reset;
     float ratio,x0,y0;
     int handle;
     static void open(Main m){
@@ -43,21 +47,27 @@ final class CropEditor extends View {
     }
     void showSheet(){
         Dialog d=new Dialog(m,android.R.style.Theme_Material_NoActionBar);
-        LinearLayout root=m.column(),head=m.row(),row=m.row();
+        LinearLayout root=new LinearLayout(m){
+            protected void onConfigurationChanged(Configuration config){
+                super.onConfigurationChanged(config);
+                post(()->{if(d.isShowing())arrangeCrop(this);});
+            }
+        };
         root.setBackgroundColor(Main.INK);
-        TextView cancel=m.txt("取消",15,Main.PAPER),done=m.txt("完成",15,Main.JADE),reset=m.txt("还原",14,Main.PINK);
+        head=m.row();
+        reset=m.txt("还原",14,Main.PINK);
+        TextView cancel=m.txt("取消",15,Main.PAPER),done=m.txt("完成",15,Main.JADE);
         cancel.setOnClickListener(v->d.dismiss());
         done.setOnClickListener(v->{apply();d.dismiss();});
         m.add(head,cancel,72,48,0);m.add(head,m.txt("裁切",17,Main.PAPER),0,48,1);m.add(head,done,72,48,0);
-        m.add(root,head,-1,48,0);m.add(root,this,-1,0,1);m.add(root,status,-1,30,0);
         String[] labels={"自由","原比例","1:1","4:3","3:4","16:9","9:16"};
         float[] ratios={0,(float)image.getWidth()/image.getHeight(),1,4f/3,3f/4,16f/9,9f/16};
         for(int i=0;i<labels.length;i++){
             int index=i;TextView t=m.txt(labels[i],12,Main.PAPER);
-            m.add(row,t,0,44,1);
+            choices[i]=t;
             m.tab(t,i==0);
             t.setOnClickListener(v->{
-                for(int j=0;j<row.getChildCount();j++)m.tab((TextView)row.getChildAt(j),j==index);
+                for(TextView choice:choices)m.tab(choice,choice==t);
                 ratio=ratios[index];
                 if(ratio>0&&bounds.width()>0){
                     float w=Math.min(bounds.width(),bounds.height()*ratio),h=w/ratio;
@@ -65,9 +75,32 @@ final class CropEditor extends View {
                 }
             });
         }
-        reset.setOnClickListener(v->{row.getChildAt(0).performClick();box.set(bounds);sync();});
-        m.add(root,row,-1,46,0);m.add(root,reset,-1,44,0);
+        reset.setOnClickListener(v->{choices[0].performClick();box.set(bounds);sync();});
+        arrangeCrop(root);
         d.setContentView(root);d.setOnDismissListener(ignored->image.recycle());d.show();
+    }
+    // Preserve the normalized selection and the active ratio when changing layout.
+    private void arrangeCrop(LinearLayout root){
+        boolean wide=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
+        root.removeAllViews();
+        Main.detach(head);Main.detach(status);Main.detach(reset);
+        for(TextView t:choices)Main.detach(t);
+        root.setOrientation(wide?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+        LinearLayout controls=root;
+        if(wide){
+            m.add(root,this,0,-1,1);
+            controls=m.column();m.add(root,controls,242,-1,0);
+        }
+        m.add(controls,head,-1,48,0);
+        if(wide)m.add(controls,new View(m),-1,0,1);
+        else m.add(root,this,-1,0,1);
+        m.add(controls,status,-1,wide?42:30,0);
+        LinearLayout row=m.row();m.add(controls,row,-1,46,0);
+        for(int i=0;i<choices.length;i++){
+            if(wide&&i==3){row=m.row();m.add(controls,row,-1,46,0);}
+            m.add(row,choices[i],0,44,1);
+        }
+        m.add(controls,reset,-1,44,0);
     }
     float boxCenter(boolean horizontal,float span){
         float start=horizontal?bounds.left:bounds.top,len=horizontal?bounds.width():bounds.height();
@@ -96,7 +129,7 @@ final class CropEditor extends View {
         if(m.engine!=null)m.engine.refresh();
     }
     protected void onSizeChanged(int w,int h,int ow,int oh){
-        int pad=m.dp(18);
+        int pad=Math.min(m.dp(18),Math.min(w,h)/4);
         float scale=Math.min((w-2f*pad)/image.getWidth(),(h-2f*pad)/image.getHeight());
         float dx=image.getWidth()*scale/2,dy=image.getHeight()*scale/2;
         bounds.set(w/2f-dx,h/2f-dy,w/2f+dx,h/2f+dy);

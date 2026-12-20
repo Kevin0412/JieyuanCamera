@@ -90,10 +90,13 @@ final class StickerShelf extends BaseAdapter {
         // A floating bottom dialog can pan over the query on small keyboards.
         View root=dialog.getWindow().getDecorView();
         Rect visible=new Rect();
-        int maxGrid=wrapper.getLayoutParams().height;
         root.getViewTreeObserver().addOnGlobalLayoutListener(()->{
             root.getWindowVisibleDisplayFrame(visible);
-            boolean keyboard=visible.height()<m.dp(height*.8f);
+            int screen=m.getResources().getConfiguration().screenHeightDp;
+            int columns=m.wide?7:4;
+            if(grid.getNumColumns()!=columns)grid.setNumColumns(columns);
+            int maxGrid=m.dp(Math.min(392,Math.round(screen*(m.wide?.42f:.465f))));
+            boolean keyboard=visible.height()<m.dp(screen*.8f);
             row.setVisibility(keyboard?View.GONE:View.VISIBLE);
             scroll.setVisibility(keyboard?View.GONE:View.VISIBLE);
             int desired=keyboard?Math.min(maxGrid,Math.max(m.dp(54),visible.height()-m.dp(95))):maxGrid;

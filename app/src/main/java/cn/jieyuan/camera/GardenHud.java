@@ -42,10 +42,10 @@ final class GardenHud extends View {
             }
         });
     }
-    void setup(float a,float low,float high,int lower,int upper,float step,boolean light,ArrayList<Lenses.Lens> options,Lenses.Lens lens){
-        aspect=a;min=low;hardware=high;max=Math.max(4,high);zoom=1;
-        ev=0;lo=lower;hi=upper;evStep=step;flash=light;torch=false;
-        lenses=options;selected=lens;reserve();m.art.invalidate();m.topState();invalidate();
+    void setup(Engine engine,float a,int lower,int upper,float step){
+        aspect=a;min=engine.minimum;hardware=engine.hardwareMax;max=Math.max(4,hardware);
+        zoom=engine.zoom;ev=engine.ev;lo=lower;hi=upper;evStep=step;flash=engine.canTorch;torch=engine.torch;
+        lenses=engine.lenses;selected=engine.lens;reserve();m.art.invalidate();m.topState();invalidate();
     }
     void change(float z){
         zoom=Math.min(max,Math.max(min,z));apply();

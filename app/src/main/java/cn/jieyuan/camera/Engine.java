@@ -33,7 +33,13 @@ final class Engine {
     Surface surface;
     Size live;
     boolean front,album,shooting,gotFrame;
-    int generation,format,rotation;
+    int generation,format,displayAtOpen=-1;
+    volatile int rotation;
+    // Only a replacement surface should inherit the previous lens controls.
+    private Lenses.Lens restoreLens;
+    private float restoreZoom;
+    private int restoreEv;
+    private boolean restoreTorch;
     long fpsStart,frames,lastStamp;
     MediaRecorder recorder;
     ParcelFileDescriptor fd;
@@ -49,6 +55,8 @@ final class Engine {
         ui=main;manager=ui.getSystemService(CameraManager.class);storage=ui.getContentResolver();
         thread.start();worker=new Handler(thread.getLooper());surface=s;
         amount=main.intensity();front=main.front;
+        restoreLens=main.hud.selected;
+        restoreZoom=main.hud.zoom;restoreEv=main.hud.ev;restoreTorch=main.hud.torch;
         post(()->{
             g=new Gpu(ui,s);
             if(main.photo!=null){
@@ -141,6 +149,26 @@ final class Engine {
             worker.postDelayed(()->{if(!closed&&key==focusVersion)post(()->{point=null;repeat(false);});},3500);
         });
     }
+    private int cameraRotation(int display){
+        return (caps.get(CameraCharacteristics.SENSOR_ORIENTATION)+(front?display:-display)+360)%360;
+    }
+    private float previewAspect(){
+        return rotation%180==0?(float)live.getWidth()/live.getHeight():(float)live.getHeight()/live.getWidth();
+    }
+    // Called on the GL thread at a frame boundary. The sensor stream stays in its original orientation.
+    private void rotatePreview(){
+        int display=ui.displayDegrees;
+        if(display==displayAtOpen||shooting||recorder!=null)return;
+        displayAtOpen=display;
+        rotation=g.rotation=cameraRotation(display);
+        charm.version++;charm.next=0;
+        float aspect=previewAspect();
+        ui.runOnUiThread(()->{
+            if(closed||ui.photo!=null)return;
+            ui.hud.aspect=aspect;ui.hud.marker=0;
+            ui.hud.invalidate();ui.art.invalidate();
+        });
+    }
     void open(boolean tryRaw)throws Exception{
         releaseCamera();
         album=false;
@@ -148,13 +176,18 @@ final class Engine {
         if(lens==null){
             lenses=Lenses.find(manager,front);
             for(Lenses.Lens option:lenses)if(option.relative==1){lens=option;break;}
+            if(restoreLens!=null)for(Lenses.Lens option:lenses){
+                if(option.device.equals(restoreLens.device)&&Objects.equals(option.physical,restoreLens.physical)){
+                    lens=option;break;
+                }
+            }
         }
         if(lens==null){if(front){ui.front=front=false;open(true);return;}throw new IOException("无可用镜头");}
         String id=lens.device;
         caps=lens.info;charm.configure(caps);
         Log.i("Garden","routes="+lenses.size()+" camera="+id+" physical="+lens.physical);
-        int display=ui.getWindowManager().getDefaultDisplay().getRotation()*90;
-        rotation=(caps.get(CameraCharacteristics.SENSOR_ORIENTATION)+(front?display:-display)+360)%360;
+        displayAtOpen=ui.displayDegrees;
+        rotation=cameraRotation(displayAtOpen);
         g.rotation=rotation;g.mirror=front;
         StreamConfigurationMap map=caps.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
         format=ImageFormat.YUV_420_888;
@@ -183,12 +216,20 @@ final class Engine {
         for(int m:caps.get(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES))if(m==4)autoFocus=true;
         Range<Integer> range=caps.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE);
         float step=caps.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP).floatValue();
-        float aspectShown=rotation%180==0?(float)live.getWidth()/live.getHeight():(float)live.getHeight()/live.getWidth();
-        ui.runOnUiThread(()->{if(!closed)ui.hud.setup(aspectShown,minimum,hardwareMax,range.getLower(),range.getUpper(),step,canTorch,lenses,lens);});
+        if(restoreLens!=null&&lens.device.equals(restoreLens.device)&&Objects.equals(lens.physical,restoreLens.physical)){
+            zoom=Math.max(minimum,Math.min(Math.max(4,hardwareMax),restoreZoom));
+            ev=range.clamp(restoreEv);torch=canTorch&&restoreTorch;
+        }
+        restoreLens=null;
+        float aspectShown=previewAspect();
+        int token=generation;
+        ui.runOnUiThread(()->{
+            if(closed||generation!=token)return;
+            ui.hud.setup(this,aspectShown,range.getLower(),range.getUpper(),step);
+        });
         g.newInput();
         g.input.setOnFrameAvailableListener(t->{if(t==g.input)frame();},worker);
         g.input.setDefaultBufferSize(live.getWidth(),live.getHeight());
-        int token=generation;
         stills=ImageReader.newInstance(big.getWidth(),big.getHeight(),format,2);
         stills.setOnImageAvailableListener(reader->{
             if(token!=generation||closed)return;
@@ -232,6 +273,7 @@ final class Engine {
     void frame(){
         if(closed||camera==null||album)return;
         try{
+            rotatePreview();
             g.frame(live.getWidth(),live.getHeight());
             gotFrame=true;
             if(charm.on)charm.track(g);

@@ -6,8 +6,8 @@ android {
         applicationId 'cn.jieyuan.camera.release'
         minSdk 29
         targetSdk 35
-        versionCode 8
-        versionName "1.4.3"
+        versionCode 9
+        versionName "1.4.4"
     }
     sourceSets.main.assets.srcDirs = ['../shader']
     compileOptions {
